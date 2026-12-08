@@ -1,5 +1,6 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import { API_BASE } from './api-config.js';
 
 const firebaseConfig = {
     apiKey: "AIzaSyCV2UxUHcimdStfui6aRxSOInJJhLBYgK4",
@@ -9,7 +10,6 @@ const firebaseConfig = {
 
 const app  = initializeApp(firebaseConfig);
 const auth = getAuth(app);
-const BACKEND = 'http://127.0.0.1:8000';
 let destination = '';
 let authResolved = false;
 let loginRedirectTimer = null;
@@ -60,12 +60,15 @@ onAuthStateChanged(auth, async (user) => {
 
     try {
         const token = await user.getIdToken();
-        const res   = await fetch(`${BACKEND}/api/auth/me/`, {
+        const res   = await fetch(`${API_BASE}/auth/me/`, {
             headers: { 'Authorization': `Bearer ${token}` }
         });
-        if (!res.ok) throw new Error('auth failed');
+        if (!res.ok) throw new Error(`Impossible de charger le profil (${res.status}).`);
         const data = await res.json();
         const role = data.role;
+        if (role !== 'admin' && role !== 'cashier') {
+            throw new Error('Le profil ne contient pas un rôle valide.');
+        }
 
         const badge = document.getElementById('role-badge');
         badge.innerHTML = role === 'admin'
@@ -83,10 +86,15 @@ onAuthStateChanged(auth, async (user) => {
             document.getElementById('welcome-msg').textContent =
                 'Votre interface de caisse est prête. Bonne journée de vente !';
         }
-    } catch {
-        destination = 'caissier/pos.html';
+    } catch (err) {
+        document.getElementById('progress').style.width = '0%';
         document.getElementById('welcome-msg').textContent =
-            'Votre connexion est réussie. Vous allez être redirigé vers la caisse.';
+            'Connexion Firebase réussie, mais votre profil StockLedger ne peut pas être chargé. Vérifiez le serveur puis réessayez.';
+        document.getElementById('redirect-msg').textContent = err.message;
+        const retryButton = document.getElementById('btn-now');
+        retryButton.textContent = 'Réessayer';
+        retryButton.addEventListener('click', () => window.location.reload(), { once: true });
+        return;
     }
 
     let seconds = 3;

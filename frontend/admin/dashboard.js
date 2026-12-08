@@ -1,5 +1,6 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import { getAuth, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import { API_BASE, escapeHTML } from '../api-config.js';
 
 const firebaseConfig = {
     apiKey: "AIzaSyCV2UxUHcimdStfui6aRxSOInJJhLBYgK4",
@@ -13,8 +14,8 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 
-const API = 'http://127.0.0.1:8000/api';
 let token = '';
+let allProducts = [];
 
 // ── UTILS ──
 
@@ -28,7 +29,7 @@ function toast(msg, type = 'success') {
 }
 
 async function api(path, options = {}) {
-    const res = await fetch(API + path, {
+    const res = await fetch(API_BASE + path, {
         ...options,
         headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json', ...options.headers }
     });
@@ -72,7 +73,7 @@ async function loadDashboard() {
             lowList.innerHTML = '<p class="empty-state">Aucune rupture de stock.</p>';
         } else {
             lowList.innerHTML = data.low_stock_products.map(p => `
-                <span class="badge orange stock-badge">${p.name} (${p.stock} restants)</span>
+                <span class="badge orange stock-badge">${escapeHTML(p.name)} (${p.stock} restants)</span>
             `).join('');
         }
     } catch { toast('Erreur chargement dashboard', 'error'); }
@@ -83,10 +84,11 @@ async function loadDashboard() {
 async function loadProducts() {
     try {
         const products = await api('/products/');
+        allProducts = products;
         const tbody = document.getElementById('products-table');
         tbody.innerHTML = products.map(p => `
             <tr>
-                <td><strong>${p.name}</strong>${p.barcode ? `<br><small class="muted-text">${p.barcode}</small>` : ''}</td>
+                <td><strong>${escapeHTML(p.name)}</strong>${p.barcode ? `<br><small class="muted-text">${escapeHTML(p.barcode)}</small>` : ''}</td>
                 <td>${fmt(p.purchase_price)}</td>
                 <td>${fmt(p.sale_price)}</td>
                 <td>${p.stock}</td>
@@ -99,13 +101,22 @@ async function loadProducts() {
                     }
                 </td>
                 <td>
-                    <button class="btn-icon btn-edit" onclick="openEdit(${JSON.stringify(p).replace(/"/g, '&quot;')})">Editer</button>
-                    <button class="btn-icon btn-delete" onclick="deleteProduct(${p.id})">Supprimer</button>
+                    <button class="btn-icon btn-edit" data-action="edit" data-product-id="${p.id}">Editer</button>
+                    <button class="btn-icon btn-delete" data-action="delete" data-product-id="${p.id}">Supprimer</button>
                 </td>
             </tr>
         `).join('');
     } catch { toast('Erreur chargement produits', 'error'); }
 }
+
+document.getElementById('products-table').addEventListener('click', (event) => {
+    const button = event.target.closest('[data-action]');
+    if (!button) return;
+    const product = allProducts.find(item => item.id === Number(button.dataset.productId));
+    if (!product) return;
+    if (button.dataset.action === 'edit') window.openEdit(product);
+    if (button.dataset.action === 'delete') window.deleteProduct(product.id);
+});
 
 document.getElementById('product-form').addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -174,7 +185,7 @@ async function loadExpenses() {
         const tbody = document.getElementById('expenses-table');
         tbody.innerHTML = expenses.map(ex => `
             <tr>
-                <td>${ex.label}</td>
+                <td>${escapeHTML(ex.label)}</td>
                 <td><strong>${fmt(ex.amount)}</strong></td>
                 <td class="muted-text">${new Date(ex.created_at).toLocaleDateString('fr-FR')}</td>
             </tr>
@@ -198,7 +209,7 @@ document.getElementById('expense-form').addEventListener('submit', async (e) => 
 // ── EXPORT CSV ──
 
 window.exportCSV = async function() {
-    const res = await fetch(`${API}/export/sales/`, {
+    const res = await fetch(`${API_BASE}/export/sales/`, {
         headers: { 'Authorization': `Bearer ${token}` }
     });
     const blob = await res.blob();

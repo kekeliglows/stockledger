@@ -1,5 +1,6 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import { getAuth, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import { API_BASE, escapeHTML } from '../api-config.js';
 
 const firebaseConfig = {
     apiKey: "AIzaSyCV2UxUHcimdStfui6aRxSOInJJhLBYgK4",
@@ -13,10 +14,12 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 
-const API = 'http://127.0.0.1:8000/api';
 let token = '';
+let pendingKey = '';
+let productCacheKey = '';
 let products = [];
 let cart = [];
+let currentOrderId = null;
 
 // ── UTILS ──
 
@@ -30,11 +33,15 @@ function toast(msg, type = 'success') {
 }
 
 async function api(path, options = {}) {
-    const res = await fetch(API + path, {
+    const res = await fetch(API_BASE + path, {
         ...options,
         headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json', ...options.headers }
     });
-    if (!res.ok) throw new Error(await res.text());
+    if (!res.ok) {
+        const error = new Error(await res.text());
+        error.status = res.status;
+        throw error;
+    }
     return res.json();
 }
 
@@ -42,6 +49,27 @@ async function api(path, options = {}) {
 
 onAuthStateChanged(auth, async (user) => {
     if (!user) { window.location.href = '../login.html'; return; }
+    pendingKey = `sl_pending:${user.uid}`;
+    productCacheKey = `sl_products:${user.uid}`;
+    const legacyPending = localStorage.getItem('sl_pending');
+    if (legacyPending && !localStorage.getItem(pendingKey)) {
+        let orders;
+        try {
+            orders = JSON.parse(legacyPending);
+        } catch {
+            toast('Anciennes ventes hors ligne illisibles; données conservées.', 'error');
+        }
+        if (Array.isArray(orders)) {
+            orders = orders.map(order => ({
+                ...order,
+                client_order_id: order.client_order_id || crypto.randomUUID(),
+            }));
+            localStorage.setItem(pendingKey, JSON.stringify(orders));
+            localStorage.removeItem('sl_pending');
+        } else if (orders !== undefined) {
+            toast('Anciennes ventes hors ligne invalides; données conservées.', 'error');
+        }
+    }
     token = await user.getIdToken();
     document.getElementById('user-info').textContent = user.email;
     loadProducts();
@@ -56,9 +84,9 @@ async function loadProducts() {
         products = await api('/products/');
         renderProducts(products);
         // cache local pour mode hors-ligne
-        localStorage.setItem('sl_products', JSON.stringify(products));
+        localStorage.setItem(productCacheKey, JSON.stringify(products));
     } catch {
-        const cached = localStorage.getItem('sl_products');
+        const cached = localStorage.getItem(productCacheKey);
         if (cached) { products = JSON.parse(cached); renderProducts(products); toast('Mode hors-ligne', 'error'); }
     }
 }
@@ -68,7 +96,7 @@ function renderProducts(list) {
     if (!list.length) { grid.innerHTML = '<p class="empty-state">Aucun produit trouvé.</p>'; return; }
     grid.innerHTML = list.map(p => `
         <div class="product-card ${p.stock === 0 ? 'out-of-stock' : ''}" data-id="${p.id}" onclick="addToCart(${p.id})">
-            <div class="p-name">${p.name}</div>
+            <div class="p-name">${escapeHTML(p.name)}</div>
             <div class="p-price">${fmt(p.sale_price)}</div>
             <div class="p-stock ${p.stock === 0 ? 'empty' : p.is_low_stock ? 'low' : ''}">
                 Stock : ${p.stock === 0 ? 'Rupture' : p.stock}
@@ -105,6 +133,7 @@ document.addEventListener('keydown', (e) => {
 // ── PANIER ──
 
 window.addToCart = function(id) {
+    if (currentOrderId) { toast('Réessayez la vente en cours avant de modifier le panier.', 'error'); return; }
     const p = products.find(p => p.id === id);
     if (!p || p.stock === 0) return;
     const existing = cart.find(i => i.id === id);
@@ -118,6 +147,7 @@ window.addToCart = function(id) {
 };
 
 window.changeQty = function(id, delta) {
+    if (currentOrderId) { toast('Réessayez la vente en cours avant de modifier le panier.', 'error'); return; }
     const item = cart.find(i => i.id === id);
     if (!item) return;
     item.qty += delta;
@@ -126,6 +156,7 @@ window.changeQty = function(id, delta) {
 };
 
 window.removeFromCart = function(id) {
+    if (currentOrderId) { toast('Réessayez la vente en cours avant de modifier le panier.', 'error'); return; }
     cart = cart.filter(i => i.id !== id);
     renderCart();
 };
@@ -145,7 +176,7 @@ function renderCart() {
 
     container.innerHTML = cart.map(i => `
         <div class="cart-item">
-            <span class="ci-name">${i.name}</span>
+            <span class="ci-name">${escapeHTML(i.name)}</span>
             <div class="ci-qty">
                 <button onclick="changeQty(${i.id}, -1)">−</button>
                 <span>${i.qty}</span>
@@ -175,23 +206,29 @@ document.getElementById('confirm-btn').addEventListener('click', async () => {
     document.getElementById('confirm-modal').classList.add('hidden');
     const order = {
         items: cart.map(i => ({ product: i.id, quantity: i.qty, unit_price: i.price })),
+        client_order_id: currentOrderId || (currentOrderId = crypto.randomUUID()),
         payment_status: 'paid'
     };
 
     if (!navigator.onLine) {
-        const pending = JSON.parse(localStorage.getItem('sl_pending') || '[]');
+        const pending = JSON.parse(localStorage.getItem(pendingKey) || '[]');
         pending.push(order);
-        localStorage.setItem('sl_pending', JSON.stringify(pending));
+        localStorage.setItem(pendingKey, JSON.stringify(pending));
+        currentOrderId = null;
+        cart = [];
+        renderCart();
         toast('Vente sauvegardée hors-ligne', 'error');
     } else {
         try {
             await api('/orders/', { method: 'POST', body: JSON.stringify(order) });
             toast('Vente validée !');
+            currentOrderId = null;
             cart = [];
             renderCart();
             loadProducts();
             window.print();
         } catch (e) {
+            if (e.status && e.status < 500) currentOrderId = null;
             toast('Erreur lors de la vente', 'error');
         }
     }
@@ -200,12 +237,22 @@ document.getElementById('confirm-btn').addEventListener('click', async () => {
 // ── SYNC HORS-LIGNE ──
 
 window.addEventListener('online', async () => {
-    const pending = JSON.parse(localStorage.getItem('sl_pending') || '[]');
+    const pending = JSON.parse(localStorage.getItem(pendingKey) || '[]');
     if (!pending.length) return;
+    const remaining = [];
     for (const order of pending) {
-        try { await api('/orders/', { method: 'POST', body: JSON.stringify(order) }); } catch {}
+        try {
+            await api('/orders/', { method: 'POST', body: JSON.stringify(order) });
+        } catch {
+            remaining.push(order);
+        }
     }
-    localStorage.removeItem('sl_pending');
-    toast(`${pending.length} vente(s) synchronisée(s)`);
+    if (remaining.length) localStorage.setItem(pendingKey, JSON.stringify(remaining));
+    else localStorage.removeItem(pendingKey);
+    const synced = pending.length - remaining.length;
+    toast(remaining.length
+        ? `${synced} vente(s) synchronisée(s), ${remaining.length} à réessayer`
+        : `${synced} vente(s) synchronisée(s)`,
+        remaining.length ? 'error' : 'success');
     loadProducts();
 });

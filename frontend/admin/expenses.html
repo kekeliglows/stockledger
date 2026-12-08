@@ -13,9 +13,10 @@
 
     <aside class="sidebar">
         <div class="logo">
-            <img src="../stockeledger.png" alt="Logo" class="sidebar-logo"> StockLedger
+            <img src="../stockeledger.png" alt="" class="sidebar-logo">
+            <span>StockLedger<small>GESTION DE BOUTIQUE</small></span>
         </div>
-        <nav>
+        <nav aria-label="Navigation administrateur">
             <a href="dashboard.html"><i class="fa-solid fa-chart-line"></i> Dashboard</a>
             <a href="products.html"><i class="fa-solid fa-boxes-stacked"></i> Produits</a>
             <a href="expenses.html" class="active"><i class="fa-solid fa-money-bill-wave"></i> Dépenses</a>
@@ -27,18 +28,22 @@
 
     <div class="main">
         <div class="topbar">
-            <h2>Dépenses</h2>
+            <div>
+                <span class="topbar-eyebrow">SUIVI FINANCIER</span>
+                <h2>Dépenses</h2>
+                <p class="topbar-description">Enregistrez et consultez les charges de votre activité.</p>
+            </div>
             <span class="user-info" id="user-info"></span>
         </div>
         <div class="content">
 
             <div class="stat-grid card-spaced">
                 <div class="stat-card">
-                    <div class="label">Total ce mois</div>
+                    <div class="label"><i class="fa-solid fa-calendar-days"></i> Total ce mois</div>
                     <div class="value red" id="total-expenses">—</div>
                 </div>
                 <div class="stat-card">
-                    <div class="label">Nombre de dépenses</div>
+                    <div class="label"><i class="fa-solid fa-list-check"></i> Nombre de dépenses</div>
                     <div class="value blue" id="count-expenses">—</div>
                 </div>
             </div>
@@ -47,8 +52,8 @@
                 <div class="section-title"><i class="fa-solid fa-plus"></i> Enregistrer une dépense</div>
                 <form id="expense-form">
                     <div class="form-row">
-                        <input type="text" name="label" placeholder="Libellé (ex: Loyer, Salaire, Électricité…)" required>
-                        <input type="number" name="amount" placeholder="Montant (FCFA)" min="0" step="1" required>
+                        <input type="text" name="label" aria-label="Libellé de la dépense" placeholder="Libellé (ex: Loyer, Salaire, Électricité…)" required>
+                        <input type="number" name="amount" aria-label="Montant de la dépense en FCFA" placeholder="Montant (FCFA)" min="0" step="1" required>
                         <button type="submit" class="btn-add">Enregistrer</button>
                     </div>
                 </form>

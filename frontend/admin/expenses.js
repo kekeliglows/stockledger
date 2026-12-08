@@ -1,5 +1,6 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import { getAuth, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import { API_BASE, escapeHTML } from '../api-config.js';
 
 const firebaseConfig = {
     apiKey: "AIzaSyCV2UxUHcimdStfui6aRxSOInJJhLBYgK4",
@@ -12,7 +13,6 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
-const API = 'http://127.0.0.1:8000/api';
 let token = '';
 
 function fmt(n) { return Number(n).toLocaleString('fr-FR') + ' FCFA'; }
@@ -25,7 +25,7 @@ function toast(msg, type = 'success') {
 }
 
 async function api(path, options = {}) {
-    const res = await fetch(API + path, {
+    const res = await fetch(API_BASE + path, {
         ...options,
         headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json', ...options.headers }
     });
@@ -58,7 +58,7 @@ async function loadExpenses() {
         }
         tbody.innerHTML = expenses.slice().reverse().map(ex => `
             <tr>
-                <td>${ex.label}</td>
+                <td>${escapeHTML(ex.label)}</td>
                 <td><strong class="amount-negative">${fmt(ex.amount)}</strong></td>
                 <td class="muted-text">${new Date(ex.created_at).toLocaleString('fr-FR')}</td>
             </tr>
@@ -70,7 +70,12 @@ document.getElementById('expense-form').addEventListener('submit', async (e) => 
     e.preventDefault();
     const body = Object.fromEntries(new FormData(e.target));
     try {
-        await api('/expenses/', { method: 'POST', body: JSON.stringify(body) });
+        const res = await fetch(API_BASE + '/expenses/', {
+            method: 'POST',
+            headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' },
+            body: JSON.stringify(body),
+        });
+        if (!res.ok) throw new Error(await res.text());
         toast('Dépense enregistrée !');
         e.target.reset();
         loadExpenses();

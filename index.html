@@ -3,141 +3,145 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>StockLedger — Gérez votre boutique simplement</title>
+    <meta name="description" content="StockLedger réunit votre caisse, vos stocks, vos dépenses et le suivi de vos ventes dans un outil simple pour votre boutique.">
+    <meta name="theme-color" content="#102b3c">
+    <title>StockLedger — Le pilotage clair de votre boutique</title>
     <link rel="icon" type="image/png" href="frontend/stockeledger.png">
     <link rel="stylesheet" href="frontend/index.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-    <nav>
-        <div class="nav-brand">
-            <img src="frontend/stockeledger.png" alt="Logo StockLedger">
-            StockLedger
-        </div>
+    <a class="skip-link" href="#main-content">Aller au contenu</a>
+    <nav class="site-nav" aria-label="Navigation principale">
+        <a class="nav-brand" href="#" aria-label="StockLedger, accueil">
+            <img src="frontend/stockeledger.png" alt="">
+            <span>StockLedger<small>La gestion, en toute clarté.</small></span>
+        </a>
         <div class="nav-links">
             <a href="#features">Fonctionnalités</a>
-            <a href="#roles">Rôles</a>
+            <a href="#roles">Pour votre équipe</a>
             <a href="frontend/login.html">Connexion</a>
-            <a href="frontend/register.html" class="btn-nav">Commencer gratuitement</a>
+            <a href="frontend/register.html" class="btn-nav">Créer un compte <i class="fa-solid fa-arrow-right"></i></a>
         </div>
     </nav>
 
-    <section class="hero">
-        <div class="hero-content">
-            <div class="hero-badge">
-                <i class="fa-solid fa-rocket"></i>
-                Logiciel SaaS de gestion de boutique
-            </div>
-            <h1>Gérez votre boutique<br><span>intelligemment</span></h1>
-            <p>
-                Caisse, stock, comptabilité et facturation en un seul outil.<br>
-                Conçu pour les commerçants qui veulent aller vite.
-            </p>
-            <div class="hero-btns">
-                <a href="frontend/register.html" class="btn-primary">Créer mon compte gratuit</a>
-                <a href="frontend/login.html" class="btn-outline">Se connecter</a>
-            </div>
-            <div class="hero-stats">
-                <div class="hero-stat">
-                    <div class="stat-icon"><i class="fa-solid fa-bolt fa-2x"></i></div>
-                    <div class="lbl">Ventes en temps réel</div>
+    <main id="main-content">
+        <section class="hero">
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <div class="hero-badge"><span></span> La gestion de boutique, simplifiée</div>
+                    <h1>Gardez le contrôle.<br><span>Faites avancer</span> votre boutique.</h1>
+                    <p class="hero-description">
+                        Les ventes, le stock et les dépenses réunis dans un espace clair.
+                        Moins de suivi manuel, plus de visibilité au quotidien.
+                    </p>
+                    <div class="hero-btns">
+                        <a href="frontend/register.html" class="btn-primary">Découvrir StockLedger <i class="fa-solid fa-arrow-right"></i></a>
+                        <a href="frontend/login.html" class="btn-outline">Se connecter</a>
+                    </div>
+                    <div class="hero-trust">
+                        <span><i class="fa-solid fa-circle-check"></i> Caisse et catalogue intégrés</span>
+                        <span><i class="fa-solid fa-circle-check"></i> Accès adapté à votre équipe</span>
+                    </div>
                 </div>
-                <div class="hero-stat">
-                    <div class="stat-icon"><i class="fa-solid fa-boxes-stacked fa-2x"></i></div>
-                    <div class="lbl">Stock automatique</div>
-                </div>
-                <div class="hero-stat">
-                    <div class="stat-icon"><i class="fa-solid fa-chart-line fa-2x"></i></div>
-                    <div class="lbl">P&amp;L instantané</div>
+                <div class="product-preview" aria-label="Aperçu illustratif du tableau de bord StockLedger">
+                    <div class="preview-window">
+                        <div class="preview-topbar">
+                            <div class="preview-brand"><img src="frontend/stockeledger.png" alt=""> <span>StockLedger</span></div>
+                            <span class="preview-period"><i class="fa-regular fa-calendar"></i> Vue d'ensemble</span>
+                        </div>
+                        <div class="preview-heading">
+                            <div><span class="preview-kicker">ESPACE BOUTIQUE</span><h2>Bonjour, votre boutique</h2></div>
+                            <span class="preview-status"><i class="fa-solid fa-circle"></i> À jour</span>
+                        </div>
+                        <div class="preview-metrics">
+                            <div class="preview-metric"><span>Ventes</span><strong><i class="fa-solid fa-arrow-trend-up"></i> Suivies</strong><small>Commandes enregistrées</small></div>
+                            <div class="preview-metric"><span>Catalogue</span><strong><i class="fa-solid fa-box"></i> Organisé</strong><small>Stock visible par produit</small></div>
+                            <div class="preview-metric"><span>Activité</span><strong><i class="fa-solid fa-chart-simple"></i> Centralisée</strong><small>Dépenses et ventes</small></div>
+                        </div>
+                        <div class="preview-lower">
+                            <div class="preview-chart">
+                                <div class="preview-block-title"><span>Suivi de l'activité</span><span class="preview-legend"><i></i> Ventes</span></div>
+                                <div class="chart-bars" aria-hidden="true">
+                                    <i style="--bar:34%"></i><i style="--bar:52%"></i><i style="--bar:44%"></i><i style="--bar:72%"></i><i style="--bar:58%"></i><i style="--bar:86%"></i><i style="--bar:68%"></i>
+                                </div>
+                                <div class="chart-days"><span>Lun</span><span>Mar</span><span>Mer</span><span>Jeu</span><span>Ven</span><span>Sam</span><span>Dim</span></div>
+                            </div>
+                            <div class="preview-stock">
+                                <div class="preview-block-title">À surveiller <i class="fa-solid fa-arrow-right"></i></div>
+                                <div><span class="stock-dot dot-amber"></span><span>Seuil de stock</span></div>
+                                <div><span class="stock-dot dot-green"></span><span>Dernières ventes</span></div>
+                                <div><span class="stock-dot dot-blue"></span><span>Dépenses saisies</span></div>
+                            </div>
+                        </div>
+                        <div class="preview-caption"><i class="fa-regular fa-eye"></i> Aperçu de l'interface</div>
+                    </div>
+                    <div class="preview-float"><span><i class="fa-solid fa-bag-shopping"></i></span><div><strong>Une vente</strong><small>Le stock se met à jour</small></div><i class="fa-solid fa-check"></i></div>
                 </div>
             </div>
-        </div>
-    </section>
+            <div class="hero-bottom-line"><span>UN OUTIL PENSÉ POUR LE QUOTIDIEN</span><span class="hero-line"></span><span>VENTES · STOCK · DÉPENSES</span></div>
+        </section>
 
-    <section class="features" id="features">
-        <div class="section-header">
-            <h2>Tout ce dont vous avez besoin</h2>
-            <p>Des outils puissants, simples à utiliser au quotidien</p>
-        </div>
-        <div class="features-grid">
-            <div class="feature-card">
-                <div class="feature-icon"><i class="fa-solid fa-cash-register fa-lg"></i></div>
-                <h3>Caisse (POS)</h3>
-                <p>Interface de vente rapide, scanner code-barres intégré, génération de reçu instantanée.</p>
+        <section class="features section-pad" id="features">
+            <div class="section-header">
+                <span class="eyebrow">TOUT AU MÊME ENDROIT</span>
+                <h2>Une vue plus nette sur votre activité.</h2>
+                <p>Des outils essentiels, conçus pour rester simples à utiliser, même quand la journée s'accélère.</p>
             </div>
-            <div class="feature-card">
-                <div class="feature-icon"><i class="fa-solid fa-boxes-stacked fa-lg"></i></div>
-                <h3>Gestion du stock</h3>
-                <p>Déduction automatique à chaque vente. Alertes visuelles quand le stock est bas.</p>
+            <div class="features-grid">
+                <article class="feature-card"><div class="feature-icon"><i class="fa-solid fa-cash-register"></i></div><span class="feature-number">01</span><h3>Encaissez simplement</h3><p>Retrouvez les produits, composez le panier et validez les ventes depuis une interface de caisse dédiée.</p></article>
+                <article class="feature-card"><div class="feature-icon"><i class="fa-solid fa-boxes-stacked"></i></div><span class="feature-number">02</span><h3>Suivez vos stocks</h3><p>Consultez les quantités, gérez le catalogue et repérez rapidement les produits à réapprovisionner.</p></article>
+                <article class="feature-card"><div class="feature-icon"><i class="fa-solid fa-chart-line"></i></div><span class="feature-number">03</span><h3>Lisez vos résultats</h3><p>Visualisez les ventes, les dépenses et le bénéfice net pour mieux comprendre votre activité.</p></article>
+                <article class="feature-card"><div class="feature-icon"><i class="fa-solid fa-receipt"></i></div><span class="feature-number">04</span><h3>Gardez une trace</h3><p>Consultez l'historique des ventes et exportez les commandes au format CSV quand vous en avez besoin.</p></article>
+                <article class="feature-card"><div class="feature-icon"><i class="fa-solid fa-wifi"></i></div><span class="feature-number">05</span><h3>Continuez hors ligne</h3><p>Les ventes en attente restent enregistrées localement et peuvent être synchronisées au retour du réseau.</p></article>
+                <article class="feature-card"><div class="feature-icon"><i class="fa-solid fa-users"></i></div><span class="feature-number">06</span><h3>Travaillez en équipe</h3><p>Des espaces administrateur et caissier permettent de séparer les opérations de vente du suivi financier.</p></article>
             </div>
-            <div class="feature-card">
-                <div class="feature-icon"><i class="fa-solid fa-chart-pie fa-lg"></i></div>
-                <h3>Dashboard P&amp;L</h3>
-                <p>Chiffre d'affaires, dépenses et bénéfice net calculés en temps réel chaque mois.</p>
-            </div>
-            <div class="feature-card">
-                <div class="feature-icon"><i class="fa-solid fa-money-bill-wave fa-lg"></i></div>
-                <h3>Dépenses</h3>
-                <p>Enregistrez loyers, salaires et charges. Le bénéfice net se met à jour automatiquement.</p>
-            </div>
-            <div class="feature-card">
-                <div class="feature-icon"><i class="fa-solid fa-wifi fa-lg"></i></div>
-                <h3>Mode hors-ligne</h3>
-                <p>Les ventes sont sauvegardées localement et synchronisées dès le retour en ligne.</p>
-            </div>
-            <div class="feature-card">
-                <div class="feature-icon"><i class="fa-solid fa-file-csv fa-lg"></i></div>
-                <h3>Export CSV</h3>
-                <p>Exportez tout l'historique de vos ventes en un clic pour votre comptable.</p>
-            </div>
-        </div>
-    </section>
+        </section>
 
-    <section class="roles" id="roles">
-        <div class="section-header">
-            <h2>Deux rôles, deux accès</h2>
-            <p>Déléguez la vente sans exposer vos finances</p>
-        </div>
-        <div class="roles-grid">
-            <div class="role-card admin">
-                <div class="role-title">
-                    <i class="fa-solid fa-crown"></i>
-                    Administrateur
-                </div>
-                <ul>
-                    <li><i class="fa-solid fa-check icon-success"></i> Interface de caisse (POS)</li>
-                    <li><i class="fa-solid fa-check icon-success"></i> Ajouter / modifier / supprimer des produits</li>
-                    <li><i class="fa-solid fa-check icon-success"></i> Voir le tableau de bord financier (P&amp;L)</li>
-                    <li><i class="fa-solid fa-check icon-success"></i> Saisir et consulter les dépenses</li>
-                    <li><i class="fa-solid fa-check icon-success"></i> Ajuster manuellement le stock</li>
-                    <li><i class="fa-solid fa-check icon-success"></i> Exporter les ventes en CSV</li>
-                </ul>
+        <section class="roles section-pad" id="roles">
+            <div class="roles-intro">
+                <span class="eyebrow">POUR VOTRE ÉQUIPE</span>
+                <h2>Les bons accès.<br>Pour les bonnes personnes.</h2>
+                <p>Donnez à chacun les outils utiles à son travail, tout en gardant la gestion de la boutique sous votre contrôle.</p>
+                <a href="frontend/register.html" class="text-link">Créer votre espace <i class="fa-solid fa-arrow-right"></i></a>
             </div>
-            <div class="role-card cashier">
-                <div class="role-title">
-                    <i class="fa-solid fa-receipt"></i>
-                    Caissier
-                </div>
-                <ul>
-                    <li><i class="fa-solid fa-check icon-success"></i> Interface de caisse (POS)</li>
-                    <li><i class="fa-solid fa-check icon-success"></i> Voir les quantités en stock</li>
-                    <li><i class="fa-solid fa-check icon-success"></i> Consulter son historique de ventes</li>
-                    <li><i class="fa-solid fa-xmark icon-danger"></i> Modifier les prix ou le catalogue</li>
-                    <li><i class="fa-solid fa-xmark icon-danger"></i> Voir le chiffre d'affaires</li>
-                    <li><i class="fa-solid fa-xmark icon-danger"></i> Accéder aux dépenses</li>
-                </ul>
+            <div class="roles-grid">
+                <article class="role-card admin">
+                    <div class="role-title"><span class="role-icon"><i class="fa-solid fa-store"></i></span><div><small>GESTION COMPLÈTE</small><h3>Administrateur</h3></div></div>
+                    <p>Une vue d'ensemble pour piloter les opérations et les résultats.</p>
+                    <ul>
+                        <li><i class="fa-solid fa-check"></i> Gérer le catalogue et les stocks</li>
+                        <li><i class="fa-solid fa-check"></i> Suivre ventes et dépenses</li>
+                        <li><i class="fa-solid fa-check"></i> Consulter le tableau de bord</li>
+                        <li><i class="fa-solid fa-check"></i> Exporter les commandes</li>
+                    </ul>
+                </article>
+                <article class="role-card cashier">
+                    <div class="role-title"><span class="role-icon"><i class="fa-solid fa-cash-register"></i></span><div><small>OPÉRATIONS DE VENTE</small><h3>Caissier</h3></div></div>
+                    <p>Un espace dédié à l'encaissement et au suivi de ses ventes.</p>
+                    <ul>
+                        <li><i class="fa-solid fa-check"></i> Accéder à la caisse</li>
+                        <li><i class="fa-solid fa-check"></i> Consulter les quantités disponibles</li>
+                        <li><i class="fa-solid fa-check"></i> Retrouver son historique</li>
+                        <li><i class="fa-solid fa-lock"></i> Pas d'accès aux finances</li>
+                    </ul>
+                </article>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <section class="cta">
-        <h2>Prêt à démarrer ?</h2>
-        <p>Créez votre compte en 30 secondes. Aucune carte bancaire requise.</p>
-        <a href="frontend/register.html" class="btn-cta">Commencer gratuitement</a>
-    </section>
+        <section class="cta">
+            <div class="cta-mark"><i class="fa-solid fa-arrow-trend-up"></i></div>
+            <span class="eyebrow">VOTRE PROCHAINE ÉTAPE</span>
+            <h2>Une boutique mieux organisée commence ici.</h2>
+            <p>Créez votre espace StockLedger et rassemblez les outils essentiels de votre activité.</p>
+            <a href="frontend/register.html" class="btn-cta">Créer mon compte <i class="fa-solid fa-arrow-right"></i></a>
+        </section>
+    </main>
 
-    <footer>
-        <p>&copy; 2026 StockLedger &mdash; <a href="frontend/policy.html">Politique de confidentialité</a></p>
+    <footer class="site-footer">
+        <a class="footer-brand" href="#"><img src="frontend/stockeledger.png" alt=""> StockLedger</a>
+        <p>&copy; 2026 StockLedger. Tous droits réservés.</p>
+        <a href="frontend/policy.html">Politique de confidentialité</a>
     </footer>
 </body>
 </html>

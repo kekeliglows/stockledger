@@ -1,7 +1,7 @@
 import csv
 from datetime import datetime
 from django.http import HttpResponse
-from django.db.models import Sum
+from django.db.models import F, Sum
 from django.utils import timezone
 from rest_framework import generics, status
 from rest_framework.decorators import api_view, permission_classes
@@ -118,7 +118,10 @@ class OrderListCreate(generics.ListCreateAPIView):
     permission_classes = [IsAdminOrCashier]
 
     def get_queryset(self):
-        return Order.objects.filter(shop=get_shop(self.request.user)).prefetch_related('items')
+        queryset = Order.objects.filter(shop=get_shop(self.request.user)).prefetch_related('items')
+        if self.request.user.profile.role == 'cashier':
+            queryset = queryset.filter(cashier=self.request.user)
+        return queryset
 
     def perform_create(self, serializer):
         serializer.save(shop=get_shop(self.request.user), cashier=self.request.user)
@@ -167,7 +170,7 @@ def dashboard(request):
         shop=shop, created_at__gte=month_start
     ).aggregate(total=Sum('amount'))['total'] or 0
 
-    low_stock = Product.objects.filter(shop=shop, stock__lte=5)
+    low_stock = Product.objects.filter(shop=shop, stock__lte=F('low_stock_threshold'))
 
     return Response({
         'month': now.strftime('%B %Y'),

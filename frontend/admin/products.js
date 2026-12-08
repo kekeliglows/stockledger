@@ -1,5 +1,6 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import { getAuth, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import { API_BASE, escapeHTML } from '../api-config.js';
 
 const firebaseConfig = {
     apiKey: "AIzaSyCV2UxUHcimdStfui6aRxSOInJJhLBYgK4",
@@ -12,7 +13,6 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
-const API = 'http://127.0.0.1:8000/api';
 let token = '';
 let allProducts = [];
 
@@ -26,7 +26,7 @@ function toast(msg, type = 'success') {
 }
 
 async function api(path, options = {}) {
-    const res = await fetch(API + path, {
+    const res = await fetch(API_BASE + path, {
         ...options,
         headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json', ...options.headers }
     });
@@ -66,8 +66,8 @@ function renderProducts(list) {
             : 0;
         return `
         <tr>
-            <td><strong>${p.name}</strong></td>
-            <td class="muted-text small-text">${p.barcode || '—'}</td>
+            <td><strong>${escapeHTML(p.name)}</strong></td>
+            <td class="muted-text small-text">${escapeHTML(p.barcode || '—')}</td>
             <td>${fmt(p.purchase_price)}</td>
             <td>${fmt(p.sale_price)}</td>
             <td class="margin-cell ${margin >= 0 ? 'positive' : 'negative'}">${margin}%</td>
@@ -81,12 +81,21 @@ function renderProducts(list) {
                 }
             </td>
             <td class="actions-cell">
-                <button class="btn-icon btn-edit" onclick='openEdit(${JSON.stringify(p).replace(/'/g, "&#39;")})'>Editer</button>
-                <button class="btn-icon btn-delete" onclick="deleteProduct(${p.id})">Supprimer</button>
+                <button class="btn-icon btn-edit" data-action="edit" data-product-id="${p.id}">Editer</button>
+                <button class="btn-icon btn-delete" data-action="delete" data-product-id="${p.id}">Supprimer</button>
             </td>
         </tr>`;
     }).join('');
 }
+
+document.getElementById('products-table').addEventListener('click', (event) => {
+    const button = event.target.closest('[data-action]');
+    if (!button) return;
+    const product = allProducts.find(item => item.id === Number(button.dataset.productId));
+    if (!product) return;
+    if (button.dataset.action === 'edit') window.openEdit(product);
+    if (button.dataset.action === 'delete') window.deleteProduct(product.id);
+});
 
 document.getElementById('search').addEventListener('input', (e) => {
     const q = e.target.value.toLowerCase();

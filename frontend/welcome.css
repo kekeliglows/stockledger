@@ -82,3 +82,49 @@ p {
 .role-badge.cashier { background: rgba(39,174,96,0.2); border: 1px solid #27ae60; color: #4ade80; }
 
 .hidden { display: none !important; }
+
+/* Sign-in confirmation */
+.welcome-page {
+    position: relative; min-height: 100vh; padding: 28px;
+    display: grid; place-items: center; overflow: hidden;
+    color: #142b3a; background: radial-gradient(ellipse at 75% 15%,rgba(49,166,141,.13),transparent 36%),#f2f6f5;
+    font-family: Inter,"Segoe UI",Arial,sans-serif;
+}
+.welcome-page::before,.welcome-page::after { position: absolute; width: 360px; height: 360px; border: 1px solid rgba(11,128,111,.08); border-radius: 50%; content: ""; pointer-events: none; }
+.welcome-page::before { top: -225px; left: -145px; box-shadow: 0 0 0 36px rgba(11,128,111,.025),0 0 0 75px rgba(11,128,111,.018); }
+.welcome-page::after { right: -230px; bottom: -240px; box-shadow: 0 0 0 42px rgba(11,128,111,.025); }
+.welcome-page::after { display: none; }
+.welcome-card {
+    position: relative; z-index: 1; width: min(100%,520px); max-width: 520px;
+    padding: 25px 31px 18px; border: 1px solid #e5ece9; border-radius: 20px;
+    color: #142b3a; background: #fff; box-shadow: 0 24px 70px rgba(20,43,58,.1);
+    text-align: left;
+}
+.welcome-brand { display: inline-flex; align-items: center; gap: 10px; color: #142b3a; font-size: .88rem; font-weight: 750; text-align: left; }
+.welcome-brand img { width: 35px; height: 35px; padding: 2px; border: 1px solid #edf1ef; border-radius: 10px; }
+.welcome-brand span { display: grid; line-height: 1.15; }
+.welcome-brand small { margin-top: 4px; color: #829195; font-size: .52rem; letter-spacing: .12em; }
+.welcome-content { padding: 44px 20px 34px; text-align: center; }
+.checkmark { width: 62px; height: 62px; margin-bottom: 20px; color: #fff; background: #0b806f; box-shadow: 0 7px 18px rgba(11,128,111,.2); }
+.checkmark img { filter: brightness(0) invert(1); }
+.welcome-overline { color: #0b806f; font-size: .62rem; font-weight: 800; letter-spacing: .16em; }
+.welcome-page h1 { margin: 8px 0 0; color: #142b3a; font-size: 2rem; font-weight: 750; letter-spacing: -.05em; }
+.welcome-name { min-height: 1.5rem; margin: 4px 0 14px; color: #0b806f; font-size: .98rem; font-weight: 650; }
+.welcome-page p { margin: 0 auto 20px; color: #71818b; font-size: .82rem; line-height: 1.7; }
+.role-badge { gap: 7px; margin: 0 0 17px; padding: 6px 11px; color: #167765; background: #eaf5f2; border: 1px solid #d5ebe5; font-size: .68rem; }
+.role-badge img { width: 14px; height: 14px; }
+.role-badge.admin { color: #1d6284; background: #edf5f8; border-color: #d7e8ef; }
+.role-badge.cashier { color: #9c6a29; background: #fcf4e9; border-color: #f0dfc7; }
+.progress-bar { height: 5px; margin-bottom: 10px; background: #edf1ef; border-radius: 99px; }
+.progress-fill { background: linear-gradient(90deg,#0b806f,#55bca4); border-radius: 99px; }
+.redirect-msg { color: #96a3a6; font-size: .69rem; }
+.btn-now { margin-top: 22px; padding: 12px 17px; color: #fff; background: #0b806f; border-radius: 9px; font-size: .8rem; }
+.btn-now:hover { background: #09685c; }
+.btn-now i { margin-left: 8px; }
+.welcome-footer { display: flex; justify-content: space-between; padding-top: 14px; border-top: 1px solid #edf1ef; color: #9aa7a9; font-size: .63rem; }
+.welcome-footer i { color: #6fae9e; }
+@media (max-width: 520px) {
+    .welcome-page { padding: 15px; }
+    .welcome-card { padding: 20px 19px 16px; }
+    .welcome-content { padding: 37px 5px 30px; }
+}

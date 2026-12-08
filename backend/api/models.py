@@ -59,6 +59,7 @@ class Order(models.Model):
     ]
 
     shop = models.ForeignKey(Shop, on_delete=models.CASCADE, related_name='orders')
+    client_order_id = models.UUIDField(unique=True, null=True, blank=True)
     cashier = models.ForeignKey(User, on_delete=models.SET_NULL, null=True)
     customer = models.ForeignKey(Customer, on_delete=models.SET_NULL, null=True, blank=True)
     total = models.DecimalField(max_digits=12, decimal_places=2, default=0)

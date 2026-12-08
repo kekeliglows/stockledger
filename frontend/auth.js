@@ -9,18 +9,11 @@ import {
     browserLocalPersistence,
     setPersistence
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-
-function getConfiguredAuthDomain() {
-    const hostname = window.location.hostname;
-    if (hostname === 'localhost' || hostname === '127.0.0.1') {
-        return 'stockledger-7b8ec.firebaseapp.com';
-    }
-    return hostname;
-}
+import { API_BASE } from './api-config.js';
 
 const firebaseConfig = {
     apiKey: "AIzaSyCV2UxUHcimdStfui6aRxSOInJJhLBYgK4",
-    authDomain: getConfiguredAuthDomain(),
+    authDomain: "stockledger-7b8ec.firebaseapp.com",
     projectId: "stockledger-7b8ec",
     storageBucket: "stockledger-7b8ec.firebasestorage.app",
     messagingSenderId: "574456739117",
@@ -30,18 +23,19 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const provider = new GoogleAuthProvider();
+const googleBtn = document.getElementById('google-btn');
 
-const BACKEND = 'http://127.0.0.1:8000';
-
-async function initAuthPersistence() {
-    try {
-        await setPersistence(auth, browserLocalPersistence);
-    } catch (err) {
+function initAuthPersistence() {
+    return setPersistence(auth, browserLocalPersistence).catch((err) => {
         console.warn('Persistence Firebase indisponible :', err);
-    }
+    });
 }
 
-initAuthPersistence();
+const persistenceReady = initAuthPersistence();
+if (googleBtn) {
+    googleBtn.disabled = true;
+    persistenceReady.then(() => { googleBtn.disabled = false; });
+}
 
 // ── UTILS ── (définis en premier, avant tout appel)
 
@@ -64,14 +58,26 @@ function setGoogleBtnLoading(loading) {
     btn.textContent = loading ? 'Connexion en cours…' : 'Continuer avec Google';
 }
 
+function showGoogleError(err) {
+    if (err && err.code === 'auth/unauthorized-domain') {
+        showError('Ce domaine n’est pas autorisé dans Firebase Authentication. Ajoutez-le aux domaines autorisés puis réessayez.');
+    } else if (err && err.code === 'auth/operation-not-allowed') {
+        showError('La connexion Google n’est pas activée dans Firebase Authentication.');
+    } else if (err && err.code === 'auth/network-request-failed') {
+        showError('Connexion impossible à Firebase. Vérifiez votre réseau puis réessayez.');
+    } else {
+        showError((err && err.message) || 'La connexion Google a échoué. Réessayez.');
+    }
+}
+
 async function sendTokenToBackend(user) {
     const token = await user.getIdToken();
-    const res = await fetch(`${BACKEND}/api/auth/firebase/`, {
+    const res = await fetch(`${API_BASE}/auth/firebase/`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ token })
     });
-    if (!res.ok) throw new Error('Erreur serveur');
+    if (!res.ok) throw new Error(`Le serveur StockLedger a répondu avec le statut ${res.status}.`);
     return res.json();
 }
 
@@ -86,31 +92,28 @@ function redirectToWelcome() {
 }
 
 async function handlePostLogin(user) {
-    try {
-        await sendTokenToBackend(user);
-    } catch (err) {
-        console.warn('Synchronisation backend impossible :', err);
-    } finally {
-        redirectToWelcome();
-    }
+    await sendTokenToBackend(user);
+    redirectToWelcome();
 }
 
 // ── RÉSULTAT REDIRECTION GOOGLE ──
 // Appelé au chargement : si l'utilisateur revient après une redirection Google,
 // on récupère son compte ici.
-getRedirectResult(auth)
+persistenceReady
+    .then(() => getRedirectResult(auth))
     .then(async (result) => {
         if (!result) return; // pas de redirection en cours, rien à faire
         setGoogleBtnLoading(true);
-        await handlePostLogin(result.user);
+        try {
+            await handlePostLogin(result.user);
+        } catch (err) {
+            setGoogleBtnLoading(false);
+            showError(`Connexion Google réussie, mais le serveur StockLedger n’a pas validé la session. ${err.message}`);
+        }
     })
     .catch((err) => {
         setGoogleBtnLoading(false);
-        if (err.code === 'auth/unauthorized-domain') {
-            showError('Ce domaine n’est pas encore autorisé dans Firebase Auth. Ajoutez-le dans la console Firebase puis réessayez.');
-        } else if (err.code !== 'auth/no-current-user') {
-            showError('Erreur Google : ' + err.message);
-        }
+        if (err && err.code !== 'auth/no-current-user') showGoogleError(err);
     });
 
 // ── REGISTER ──
@@ -128,6 +131,7 @@ if (registerForm) {
 
         const email = document.getElementById('email').value;
         try {
+            await persistenceReady;
             const cred = await createUserWithEmailAndPassword(auth, email, password);
             await handlePostLogin(cred.user);
         } catch (err) {
@@ -148,6 +152,7 @@ if (loginForm) {
         const email    = document.getElementById('email').value;
         const password = document.getElementById('password').value;
         try {
+            await persistenceReady;
             const cred = await signInWithEmailAndPassword(auth, email, password);
             await handlePostLogin(cred.user);
         } catch (err) {
@@ -163,10 +168,15 @@ if (loginForm) {
 // ── GOOGLE ──
 // signInWithRedirect() est appelé directement dans le clic (synchrone),
 // donc jamais bloqué par le navigateur.
-const googleBtn = document.getElementById('google-btn');
 if (googleBtn) {
-    googleBtn.addEventListener('click', () => {
+    googleBtn.addEventListener('click', async () => {
+        hideError();
         setGoogleBtnLoading(true);
-        signInWithRedirect(auth, provider);
+        try {
+            await signInWithRedirect(auth, provider);
+        } catch (err) {
+            setGoogleBtnLoading(false);
+            showGoogleError(err);
+        }
     });
 }

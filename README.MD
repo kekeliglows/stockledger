@@ -37,7 +37,7 @@ stockledger/
 
 ```bash
 cd backend
-pip install django djangorestframework firebase-admin django-cors-headers python-dotenv
+pip install -r requirements.txt
 python manage.py migrate
 python manage.py runserver
 ```
@@ -49,6 +49,12 @@ Ouvrir `frontend/login.html` avec Live Server (port 5500).
 1. Télécharger la clé de service depuis Firebase Console → Paramètres → Comptes de service
 2. Placer le fichier JSON dans `backend/`
 3. Mettre à jour `FIREBASE_CREDENTIALS_PATH` dans `backend/.env`
+
+En production, définir `DEBUG=False`, une vraie `SECRET_KEY`, `ALLOWED_HOSTS`
+et `CORS_ALLOWED_ORIGINS`. Pour PostgreSQL, définir `DB_ENGINE=postgresql`
+ainsi que `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_HOST` et `DB_PORT`.
+Le frontend déployé doit être servi sur la même origine que l’API (ou derrière
+un proxy qui expose l’API sous `/api`).
 
 ## API Endpoints
 

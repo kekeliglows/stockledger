@@ -13,9 +13,10 @@
 
     <aside class="sidebar">
         <div class="logo">
-            <img src="../stockeledger.png" alt="Logo" class="sidebar-logo"> StockLedger
+            <img src="../stockeledger.png" alt="" class="sidebar-logo">
+            <span>StockLedger<small>GESTION DE BOUTIQUE</small></span>
         </div>
-        <nav>
+        <nav aria-label="Navigation administrateur">
             <a href="dashboard.html"><i class="fa-solid fa-chart-line"></i> Dashboard</a>
             <a href="products.html"><i class="fa-solid fa-boxes-stacked"></i> Produits</a>
             <a href="expenses.html"><i class="fa-solid fa-money-bill-wave"></i> Dépenses</a>
@@ -27,10 +28,14 @@
 
     <div class="main">
         <div class="topbar">
-            <h2>Commandes</h2>
+            <div>
+                <span class="topbar-eyebrow">ACTIVITÉ DE VENTE</span>
+                <h2>Commandes</h2>
+                <p class="topbar-description">Consultez les ventes enregistrées et leur détail.</p>
+            </div>
             <div class="orders-toolbar">
                 <span class="user-info" id="user-info"></span>
-                <button class="btn-add" onclick="exportCSV()">
+                <button type="button" class="btn-add" onclick="exportCSV()">
                     <i class="fa-solid fa-download"></i> Export CSV
                 </button>
             </div>

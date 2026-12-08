@@ -13,9 +13,10 @@
 
     <aside class="sidebar">
         <div class="logo">
-            <img src="../stockeledger.png" alt="Logo" class="sidebar-logo"> StockLedger
+            <img src="../stockeledger.png" alt="" class="sidebar-logo">
+            <span>StockLedger<small>GESTION DE BOUTIQUE</small></span>
         </div>
-        <nav>
+        <nav aria-label="Navigation administrateur">
             <a href="dashboard.html"><i class="fa-solid fa-chart-line"></i> Dashboard</a>
             <a href="products.html" class="active"><i class="fa-solid fa-boxes-stacked"></i> Produits</a>
             <a href="expenses.html"><i class="fa-solid fa-money-bill-wave"></i> Dépenses</a>
@@ -27,7 +28,11 @@
 
     <div class="main">
         <div class="topbar">
-            <h2>Gestion des produits</h2>
+            <div>
+                <span class="topbar-eyebrow">CATALOGUE</span>
+                <h2>Gestion des produits</h2>
+                <p class="topbar-description">Organisez vos articles, vos prix et vos niveaux de stock.</p>
+            </div>
             <span class="user-info" id="user-info"></span>
         </div>
         <div class="content">
@@ -36,14 +41,14 @@
                 <div class="section-title"><i class="fa-solid fa-plus"></i> Ajouter un produit</div>
                 <form id="product-form">
                     <div class="form-row">
-                        <input type="text" name="name" placeholder="Nom du produit" required>
-                        <input type="text" name="barcode" placeholder="Code-barres (optionnel)">
+                        <input type="text" name="name" aria-label="Nom du produit" placeholder="Nom du produit" required>
+                        <input type="text" name="barcode" aria-label="Code-barres du produit (optionnel)" placeholder="Code-barres (optionnel)">
                     </div>
                     <div class="form-row">
-                        <input type="number" name="purchase_price" placeholder="Prix d'achat" min="0" step="1" required>
-                        <input type="number" name="sale_price" placeholder="Prix de vente" min="0" step="1" required>
-                        <input type="number" name="stock" placeholder="Stock initial" min="0" required>
-                        <input type="number" name="low_stock_threshold" placeholder="Seuil alerte" min="0" value="5">
+                        <input type="number" name="purchase_price" aria-label="Prix d'achat" placeholder="Prix d'achat" min="0" step="1" required>
+                        <input type="number" name="sale_price" aria-label="Prix de vente" placeholder="Prix de vente" min="0" step="1" required>
+                        <input type="number" name="stock" aria-label="Stock initial" placeholder="Stock initial" min="0" required>
+                        <input type="number" name="low_stock_threshold" aria-label="Seuil d'alerte de stock" placeholder="Seuil alerte" min="0" value="5">
                         <button type="submit" class="btn-add">Ajouter</button>
                     </div>
                 </form>
@@ -52,7 +57,7 @@
             <div class="card">
                 <div class="products-toolbar">
                     <div class="section-title section-title-compact"><i class="fa-solid fa-boxes-stacked"></i> Catalogue (<span id="product-count">0</span>)</div>
-                    <input type="text" id="search" class="search-input" placeholder="Rechercher…">
+                    <input type="search" id="search" class="search-input" aria-label="Rechercher dans le catalogue" placeholder="Rechercher un produit…">
                 </div>
                 <table>
                     <thead>
@@ -82,16 +87,16 @@
         <h3>Modifier le produit</h3>
         <form id="edit-form">
             <div class="form-row">
-                <input type="text" name="name" placeholder="Nom" required>
-                <input type="text" name="barcode" placeholder="Code-barres">
+                <input type="text" name="name" aria-label="Nom du produit" placeholder="Nom" required>
+                <input type="text" name="barcode" aria-label="Code-barres du produit" placeholder="Code-barres">
             </div>
             <div class="form-row">
-                <input type="number" name="purchase_price" placeholder="Prix d'achat" required>
-                <input type="number" name="sale_price" placeholder="Prix de vente" required>
+                <input type="number" name="purchase_price" aria-label="Prix d'achat" placeholder="Prix d'achat" required>
+                <input type="number" name="sale_price" aria-label="Prix de vente" placeholder="Prix de vente" required>
             </div>
             <div class="form-row">
-                <input type="number" name="stock" placeholder="Stock" required>
-                <input type="number" name="low_stock_threshold" placeholder="Seuil alerte">
+                <input type="number" name="stock" aria-label="Quantité en stock" placeholder="Stock" required>
+                <input type="number" name="low_stock_threshold" aria-label="Seuil d'alerte" placeholder="Seuil alerte">
             </div>
             <div class="modal-actions">
                 <button type="button" class="btn-cancel" id="edit-cancel">Annuler</button>

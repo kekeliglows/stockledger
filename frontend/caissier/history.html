@@ -13,9 +13,10 @@
 
     <aside class="sidebar">
         <div class="logo">
-            <img src="../stockeledger.png" alt="Logo" class="sidebar-logo"> StockLedger
+            <img src="../stockeledger.png" alt="" class="sidebar-logo">
+            <span>StockLedger<small>ESPACE CAISSE</small></span>
         </div>
-        <nav>
+        <nav aria-label="Navigation caissier">
             <a href="pos.html"><i class="fa-solid fa-cash-register"></i> Caisse</a>
             <a href="history.html" class="active"><i class="fa-solid fa-clock-rotate-left"></i> Historique</a>
         </nav>
@@ -26,7 +27,11 @@
 
     <div class="main">
         <div class="topbar">
-            <h2>Historique des ventes</h2>
+            <div>
+                <span class="topbar-eyebrow">MES OPÉRATIONS</span>
+                <h2>Historique des ventes</h2>
+                <p class="topbar-description">Retrouvez les commandes validées depuis votre espace.</p>
+            </div>
             <span class="user-info" id="user-info"></span>
         </div>
         <div class="content">

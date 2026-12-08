@@ -8,39 +8,54 @@
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
-<body>
-    <div class="auth-card">
-        <div class="auth-logo">
-            <img src="stockeledger.png" alt="Logo StockLedger">
-            <h1>StockLedger</h1>
-        </div>
-        <p class="subtitle">Connexion</p>
-
-        <div id="error-msg" class="msg error hidden"></div>
-
-        <form id="login-form">
-            <div class="field">
-                <label for="email">Email</label>
-                <input type="email" id="email" name="email" placeholder="votre@email.com" required>
+<body class="auth-page">
+    <a class="auth-back" href="../index.html"><i class="fa-solid fa-arrow-left"></i> Retour à l'accueil</a>
+    <main class="auth-layout">
+        <section class="auth-story" aria-label="StockLedger">
+            <a class="auth-brand" href="../index.html"><img src="stockeledger.png" alt=""><span>StockLedger<small>La gestion, en toute clarté.</small></span></a>
+            <div class="auth-story-copy">
+                <span class="auth-kicker"><i class="fa-solid fa-sparkles"></i> VOTRE BOUTIQUE, MIEUX PILOTÉE</span>
+                <h2>Les bons repères pour faire avancer votre activité.</h2>
+                <p>Retrouvez au même endroit votre caisse, vos stocks et les informations essentielles de votre boutique.</p>
+                <div class="auth-benefits">
+                    <span><i class="fa-solid fa-check"></i> Un espace clair pour chaque rôle</span>
+                    <span><i class="fa-solid fa-check"></i> Vos ventes et vos stocks connectés</span>
+                    <span><i class="fa-solid fa-check"></i> Un suivi simple au quotidien</span>
+                </div>
             </div>
-            <div class="field">
-                <label for="password">Mot de passe</label>
-                <input type="password" id="password" name="password" placeholder="••••••••" required>
-            </div>
-            <div class="field forgot">
-                <a href="#">Mot de passe oublié ?</a>
-            </div>
-            <button type="submit" class="btn-primary">Se connecter</button>
-        </form>
+            <div class="auth-story-footer"><span>STOCKLEDGER</span><span>UNE GESTION PLUS LISIBLE</span></div>
+        </section>
+        <section class="auth-panel">
+            <div class="auth-card">
+                <div class="auth-card-heading">
+                    <span class="auth-form-kicker">RAVI DE VOUS REVOIR</span>
+                    <h1>Connexion</h1>
+                    <p class="subtitle">Connectez-vous pour accéder à votre espace boutique.</p>
+                </div>
+                <div id="error-msg" class="msg error hidden" role="alert" aria-live="polite"></div>
 
-        <div class="divider"><span>ou</span></div>
-        <button class="btn-google" id="google-btn">
-            <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google" width="18">
-            Continuer avec Google
-        </button>
+                <form id="login-form">
+                    <div class="field">
+                        <label for="email">Adresse e-mail</label>
+                        <input type="email" id="email" name="email" placeholder="vous@exemple.com" autocomplete="email" required>
+                    </div>
+                    <div class="field">
+                        <label for="password">Mot de passe</label>
+                        <input type="password" id="password" name="password" placeholder="Votre mot de passe" autocomplete="current-password" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Se connecter <i class="fa-solid fa-arrow-right"></i></button>
+                </form>
 
-        <p class="switch-link">Pas encore de compte ? <a href="register.html">S'inscrire</a></p>
-    </div>
+                <div class="divider"><span>ou continuer avec</span></div>
+                <button type="button" class="btn-google" id="google-btn">
+                    <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="" width="18">
+                    Google
+                </button>
+                <p class="switch-link">Nouveau sur StockLedger ? <a href="register.html">Créer un compte</a></p>
+                <p class="auth-legal">En continuant, vous acceptez notre <a href="policy.html">politique de confidentialité</a>.</p>
+            </div>
+        </section>
+    </main>
 
     <script type="module" src="auth.js"></script>
 </body>

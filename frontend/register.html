@@ -9,49 +9,67 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="shortcut icon" href="stockeledger.png" type="image/x-icon">
 </head>
-<body>
-    <div class="auth-card">
-        <div class="auth-logo">
-            <img src="stockeledger.png" alt="Logo StockLedger">
-            <h1>StockLedger</h1>
-        </div>
-        <p class="subtitle">Créer un compte</p>
+<body class="auth-page auth-register">
+    <a class="auth-back" href="../index.html"><i class="fa-solid fa-arrow-left"></i> Retour à l'accueil</a>
+    <main class="auth-layout">
+        <section class="auth-story" aria-label="StockLedger">
+            <a class="auth-brand" href="../index.html"><img src="stockeledger.png" alt=""><span>StockLedger<small>La gestion, en toute clarté.</small></span></a>
+            <div class="auth-story-copy">
+                <span class="auth-kicker"><i class="fa-solid fa-sparkles"></i> UN ESPACE POUR VOTRE ACTIVITÉ</span>
+                <h2>Faites de la gestion une partie simple de votre journée.</h2>
+                <p>Centralisez les opérations essentielles et donnez à votre équipe un cadre de travail clair.</p>
+                <div class="auth-quote">
+                    <i class="fa-solid fa-quote-left"></i>
+                    <p>« Une meilleure visibilité commence par des informations bien organisées. »</p>
+                    <span>StockLedger · Gestion de boutique</span>
+                </div>
+            </div>
+            <div class="auth-story-footer"><span>STOCKLEDGER</span><span>UNE GESTION PLUS LISIBLE</span></div>
+        </section>
+        <section class="auth-panel">
+            <div class="auth-card">
+                <div class="auth-card-heading">
+                    <span class="auth-form-kicker">COMMENCEZ ICI</span>
+                    <h1>Créer un compte</h1>
+                    <p class="subtitle">Configurez votre accès en quelques étapes.</p>
+                </div>
+                <div id="error-msg" class="msg error hidden" role="alert" aria-live="polite"></div>
+                <div id="success-msg" class="msg success hidden" role="status" aria-live="polite"></div>
 
-        <div id="error-msg" class="msg error hidden"></div>
-        <div id="success-msg" class="msg success hidden"></div>
+                <form id="register-form">
+                    <div class="field">
+                        <label for="username">Nom d'utilisateur</label>
+                        <input type="text" id="username" name="username" placeholder="Ex. boutique_ali" autocomplete="username" required>
+                    </div>
+                    <div class="field">
+                        <label for="email">Adresse e-mail</label>
+                        <input type="email" id="email" name="email" placeholder="vous@exemple.com" autocomplete="email" required>
+                    </div>
+                    <div class="field">
+                        <label for="password">Mot de passe</label>
+                        <input type="password" id="password" name="password" placeholder="Choisissez un mot de passe" autocomplete="new-password" required>
+                    </div>
+                    <div class="field">
+                        <label for="confirm-password">Confirmer le mot de passe</label>
+                        <input type="password" id="confirm-password" name="confirm_password" placeholder="Saisissez-le à nouveau" autocomplete="new-password" required>
+                    </div>
+                    <div class="field checkbox-field">
+                        <input type="checkbox" id="policy" name="policy" required>
+                        <label for="policy">J'accepte la <a href="policy.html">politique de confidentialité</a></label>
+                    </div>
+                    <button type="submit" class="btn-primary">Créer mon compte <i class="fa-solid fa-arrow-right"></i></button>
+                </form>
 
-        <form id="register-form">
-            <div class="field">
-                <label for="username">Nom d'utilisateur</label>
-                <input type="text" id="username" name="username" placeholder="ex: boutique_ali" required>
+                <div class="divider"><span>ou s'inscrire avec</span></div>
+                <button type="button" class="btn-google" id="google-btn">
+                    <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="" width="18">
+                    Google
+                </button>
+                <p class="switch-link">Vous avez déjà un compte ? <a href="login.html">Se connecter</a></p>
+                <p class="auth-legal">Vos informations sont utilisées conformément à notre <a href="policy.html">politique de confidentialité</a>.</p>
             </div>
-            <div class="field">
-                <label for="email">Email</label>
-                <input type="email" id="email" name="email" placeholder="votre@email.com" required>
-            </div>
-            <div class="field">
-                <label for="password">Mot de passe</label>
-                <input type="password" id="password" name="password" placeholder="••••••••" required>
-            </div>
-            <div class="field">
-                <label for="confirm-password">Confirmer le mot de passe</label>
-                <input type="password" id="confirm-password" name="confirm_password" placeholder="••••••••" required>
-            </div>
-            <div class="field checkbox-field">
-                <input type="checkbox" id="policy" name="policy" required>
-                <label for="policy">J'accepte la <a href="policy.html">politique de confidentialité</a></label>
-            </div>
-            <button type="submit" class="btn-primary">Créer mon compte</button>
-        </form>
-
-        <div class="divider"><span>ou</span></div>
-        <button class="btn-google" id="google-btn">
-            <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google" width="18">
-            Continuer avec Google
-        </button>
-
-        <p class="switch-link">Déjà un compte ? <a href="login.html">Se connecter</a></p>
-    </div>
+        </section>
+    </main>
 
     <script type="module" src="auth.js"></script>
 </body>

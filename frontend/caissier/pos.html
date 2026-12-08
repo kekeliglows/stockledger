@@ -13,9 +13,10 @@
 
     <aside class="sidebar">
         <div class="logo">
-            <img src="../stockeledger.png" alt="Logo" class="sidebar-logo"> StockLedger
+            <img src="../stockeledger.png" alt="" class="sidebar-logo">
+            <span>StockLedger<small>ESPACE CAISSE</small></span>
         </div>
-        <nav>
+        <nav aria-label="Navigation caissier">
             <a href="pos.html" class="active"><i class="fa-solid fa-cash-register"></i> Caisse</a>
             <a href="history.html"><i class="fa-solid fa-clock-rotate-left"></i> Historique</a>
         </nav>
@@ -26,7 +27,11 @@
 
     <div class="main">
         <div class="topbar">
-            <h2>Point de Vente</h2>
+            <div>
+                <span class="topbar-eyebrow">ESPACE CAISSIER</span>
+                <h2>Point de vente</h2>
+                <p class="topbar-description">Sélectionnez les articles pour composer une vente.</p>
+            </div>
             <span class="user-info" id="user-info">Chargement…</span>
         </div>
 
@@ -34,8 +39,12 @@
             <div class="pos-layout">
 
                 <div class="pos-catalog card">
+                    <div class="pos-catalog-heading">
+                        <div><span class="topbar-eyebrow">CATALOGUE</span><h2>Choisir un produit</h2></div>
+                        <span class="catalog-hint"><i class="fa-solid fa-barcode"></i> Recherche ou code-barres</span>
+                    </div>
                     <div class="search-bar">
-                        <input type="text" id="search" placeholder="Rechercher un produit ou scanner un code-barres…" autofocus>
+                        <input type="search" id="search" aria-label="Rechercher un produit ou scanner un code-barres" placeholder="Rechercher un produit ou scanner un code-barres…">
                     </div>
                     <div class="product-grid" id="product-grid">
                         <p class="empty-state">Chargement du catalogue…</p>
@@ -44,7 +53,7 @@
 
                 <div class="pos-cart card">
                     <div class="cart-header">
-                        <i class="fa-solid fa-cart-shopping"></i> Panier
+                        <span><i class="fa-solid fa-cart-shopping"></i> Panier</span>
                         <span id="cart-count" class="cart-count-badge"></span>
                     </div>
                     <div class="cart-items" id="cart-items">

@@ -38,5 +38,5 @@ class FirebaseAuthentication(BaseAuthentication):
         user, _ = User.objects.get_or_create(username=uid, defaults={'email': email})
         if not hasattr(user, 'profile'):
             shop = Shop.objects.create(owner=user, name=f"Boutique de {user.first_name or user.username}")
-            UserProfile.objects.create(user=user, shop=shop, role='cashier', firebase_uid=uid)
+            UserProfile.objects.create(user=user, shop=shop, role='admin', firebase_uid=uid)
         return (user, decoded)

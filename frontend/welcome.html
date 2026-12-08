@@ -8,25 +8,29 @@
     <link rel="stylesheet" href="welcome.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
-<body>
-    <div class="welcome-card">
-        <img src="stockeledger.png" alt="Logo StockLedger" class="logo">
-        <div class="checkmark">
-            <i class="fa-solid fa-check fa-xl"></i>
+<body class="welcome-page">
+    <main class="welcome-card">
+        <a class="welcome-brand" href="../index.html"><img src="stockeledger.png" alt=""> <span>StockLedger<small>ESPACE BOUTIQUE</small></span></a>
+        <div class="welcome-content">
+            <div class="checkmark" aria-hidden="true">
+                <i class="fa-solid fa-check fa-xl"></i>
+            </div>
+            <span class="welcome-overline">ACCÈS CONFIRMÉ</span>
+            <h1>Bienvenue !</h1>
+            <div class="welcome-name" id="welcome-name" aria-live="polite"></div>
+            <div class="role-badge hidden" id="role-badge"></div>
+            <p id="welcome-msg" aria-live="polite">Connexion réussie. Vous allez être redirigé vers votre espace…</p>
+            <div class="progress-bar" aria-hidden="true">
+                <div class="progress-fill" id="progress"></div>
+            </div>
+            <div class="redirect-msg" id="redirect-msg" aria-live="polite">Redirection dans 3 secondes…</div>
+            <button class="btn-now" id="btn-now">
+                Accéder à mon espace
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
         </div>
-        <h1>Bienvenue !</h1>
-        <div class="welcome-name" id="welcome-name"></div>
-        <div class="role-badge hidden" id="role-badge"></div>
-        <p id="welcome-msg">Connexion réussie. Vous allez être redirigé vers votre espace…</p>
-        <div class="progress-bar">
-            <div class="progress-fill" id="progress"></div>
-        </div>
-        <div class="redirect-msg" id="redirect-msg">Redirection dans 3 secondes…</div>
-        <button class="btn-now" id="btn-now">
-            Accéder maintenant
-            <i class="fa-solid fa-arrow-right"></i>
-        </button>
-    </div>
+        <div class="welcome-footer"><span>Votre espace se prépare</span><i class="fa-solid fa-shield-halved"></i></div>
+    </main>
 
     <script type="module" src="welcome.js"></script>
 </body>

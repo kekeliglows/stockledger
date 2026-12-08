@@ -1,5 +1,6 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import { getAuth, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import { API_BASE } from '../api-config.js';
 
 const firebaseConfig = {
     apiKey: "AIzaSyCV2UxUHcimdStfui6aRxSOInJJhLBYgK4",
@@ -12,7 +13,6 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
-const API = 'http://127.0.0.1:8000/api';
 let token = '';
 
 function fmt(n) { return Number(n).toLocaleString('fr-FR') + ' FCFA'; }
@@ -25,7 +25,7 @@ function toast(msg, type = 'success') {
 }
 
 async function api(path) {
-    const res = await fetch(API + path, { headers: { 'Authorization': `Bearer ${token}` } });
+    const res = await fetch(API_BASE + path, { headers: { 'Authorization': `Bearer ${token}` } });
     if (!res.ok) throw new Error();
     return res.json();
 }

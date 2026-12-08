@@ -1,5 +1,6 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import { getAuth, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import { API_BASE } from '../api-config.js';
 
 const firebaseConfig = {
     apiKey: "AIzaSyCV2UxUHcimdStfui6aRxSOInJJhLBYgK4",
@@ -12,7 +13,6 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
-const API = 'http://127.0.0.1:8000/api';
 let token = '';
 
 function fmt(n) { return Number(n).toLocaleString('fr-FR') + ' FCFA'; }
@@ -25,7 +25,7 @@ function toast(msg, type = 'success') {
 }
 
 async function api(path) {
-    const res = await fetch(API + path, { headers: { 'Authorization': `Bearer ${token}` } });
+    const res = await fetch(API_BASE + path, { headers: { 'Authorization': `Bearer ${token}` } });
     if (!res.ok) throw new Error();
     return res.json();
 }
@@ -44,6 +44,7 @@ document.getElementById('logout-btn').addEventListener('click', () =>
 async function loadOrders() {
     try {
         const orders = await api('/orders/');
+        window._orders = orders;
         const revenue = orders.filter(o => o.payment_status === 'paid').reduce((s, o) => s + parseFloat(o.total), 0);
         const pending = orders.filter(o => o.payment_status !== 'paid').length;
 
@@ -73,15 +74,20 @@ async function loadOrders() {
                     }
                 </td>
                 <td>
-                    <button class="btn-icon btn-edit"
-                        onclick='showDetail(${JSON.stringify(o).replace(/'/g, "&#39;")})'>Voir</button>
+                    <button class="btn-icon btn-edit" data-order-id="${o.id}">Voir</button>
                 </td>
             </tr>
         `).join('');
 
-        window._orders = orders;
     } catch { toast('Erreur chargement', 'error'); }
 }
+
+document.getElementById('orders-table').addEventListener('click', (event) => {
+    const button = event.target.closest('[data-order-id]');
+    if (!button) return;
+    const order = window._orders.find(item => item.id === Number(button.dataset.orderId));
+    if (order) window.showDetail(order);
+});
 
 window.showDetail = function(o) {
     document.getElementById('detail-id').textContent = `#${o.id}`;
@@ -108,7 +114,7 @@ document.getElementById('close-detail').addEventListener('click', () =>
 );
 
 window.exportCSV = async function() {
-    const res = await fetch(`${API}/export/sales/`, {
+    const res = await fetch(`${API_BASE}/export/sales/`, {
         headers: { 'Authorization': `Bearer ${token}` }
     });
     const blob = await res.blob();
