@@ -103,25 +103,25 @@ p {
 .welcome-brand { display: inline-flex; align-items: center; gap: 10px; color: #142b3a; font-size: .88rem; font-weight: 750; text-align: left; }
 .welcome-brand img { width: 35px; height: 35px; padding: 2px; border: 1px solid #edf1ef; border-radius: 10px; }
 .welcome-brand span { display: grid; line-height: 1.15; }
-.welcome-brand small { margin-top: 4px; color: #829195; font-size: .52rem; letter-spacing: .12em; }
+.welcome-brand small { margin-top: 4px; color: #5c6f76; font-size: .52rem; letter-spacing: .12em; }
 .welcome-content { padding: 44px 20px 34px; text-align: center; }
 .checkmark { width: 62px; height: 62px; margin-bottom: 20px; color: #fff; background: #0b806f; box-shadow: 0 7px 18px rgba(11,128,111,.2); }
 .checkmark img { filter: brightness(0) invert(1); }
 .welcome-overline { color: #0b806f; font-size: .62rem; font-weight: 800; letter-spacing: .16em; }
 .welcome-page h1 { margin: 8px 0 0; color: #142b3a; font-size: 2rem; font-weight: 750; letter-spacing: -.05em; }
 .welcome-name { min-height: 1.5rem; margin: 4px 0 14px; color: #0b806f; font-size: .98rem; font-weight: 650; }
-.welcome-page p { margin: 0 auto 20px; color: #71818b; font-size: .82rem; line-height: 1.7; }
+.welcome-page p { margin: 0 auto 20px; color: #5c6f76; font-size: .82rem; line-height: 1.7; }
 .role-badge { gap: 7px; margin: 0 0 17px; padding: 6px 11px; color: #167765; background: #eaf5f2; border: 1px solid #d5ebe5; font-size: .68rem; }
 .role-badge img { width: 14px; height: 14px; }
 .role-badge.admin { color: #1d6284; background: #edf5f8; border-color: #d7e8ef; }
-.role-badge.cashier { color: #9c6a29; background: #fcf4e9; border-color: #f0dfc7; }
+.role-badge.cashier { color: #87551d; background: #fcf4e9; border-color: #f0dfc7; }
 .progress-bar { height: 5px; margin-bottom: 10px; background: #edf1ef; border-radius: 99px; }
 .progress-fill { background: linear-gradient(90deg,#0b806f,#55bca4); border-radius: 99px; }
-.redirect-msg { color: #96a3a6; font-size: .69rem; }
+.redirect-msg { color: #5c6f76; font-size: .69rem; }
 .btn-now { margin-top: 22px; padding: 12px 17px; color: #fff; background: #0b806f; border-radius: 9px; font-size: .8rem; }
 .btn-now:hover { background: #09685c; }
 .btn-now i { margin-left: 8px; }
-.welcome-footer { display: flex; justify-content: space-between; padding-top: 14px; border-top: 1px solid #edf1ef; color: #9aa7a9; font-size: .63rem; }
+.welcome-footer { display: flex; justify-content: space-between; padding-top: 14px; border-top: 1px solid #edf1ef; color: #5c6f76; font-size: .63rem; }
 .welcome-footer i { color: #6fae9e; }
 @media (max-width: 520px) {
     .welcome-page { padding: 15px; }

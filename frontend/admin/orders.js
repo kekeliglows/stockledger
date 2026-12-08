@@ -1,6 +1,6 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import { getAuth, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-import { API_BASE } from '../api-config.js';
+import { API_BASE, escapeHTML } from '../api-config.js';
 
 const firebaseConfig = {
     apiKey: "AIzaSyCV2UxUHcimdStfui6aRxSOInJJhLBYgK4",
@@ -14,6 +14,7 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 let token = '';
+let lastDetailTrigger = null;
 
 function fmt(n) { return Number(n).toLocaleString('fr-FR') + ' FCFA'; }
 
@@ -62,7 +63,7 @@ async function loadOrders() {
             <tr>
                 <td>#${o.id}</td>
                 <td>${new Date(o.created_at).toLocaleString('fr-FR')}</td>
-                <td class="muted-text small-text">${o.cashier ?? '—'}</td>
+                <td class="muted-text small-text">${escapeHTML(o.cashier ?? '—')}</td>
                 <td>${o.items.length}</td>
                 <td><strong>${fmt(o.total)}</strong></td>
                 <td>
@@ -74,7 +75,7 @@ async function loadOrders() {
                     }
                 </td>
                 <td>
-                    <button class="btn-icon btn-edit" data-order-id="${o.id}">Voir</button>
+                    <button type="button" class="btn-icon btn-edit" data-order-id="${o.id}" aria-label="Voir le détail de la commande numéro ${o.id}">Voir</button>
                 </td>
             </tr>
         `).join('');
@@ -86,13 +87,16 @@ document.getElementById('orders-table').addEventListener('click', (event) => {
     const button = event.target.closest('[data-order-id]');
     if (!button) return;
     const order = window._orders.find(item => item.id === Number(button.dataset.orderId));
-    if (order) window.showDetail(order);
+    if (order) {
+        lastDetailTrigger = button;
+        window.showDetail(order);
+    }
 });
 
 window.showDetail = function(o) {
     document.getElementById('detail-id').textContent = `#${o.id}`;
     const lines = o.items.map(i =>
-        `<tr><td>${i.product}</td><td>${i.quantity}</td><td>${fmt(i.unit_price)}</td><td>${fmt(i.subtotal)}</td></tr>`
+        `<tr><td>${escapeHTML(i.product)}</td><td>${i.quantity}</td><td>${fmt(i.unit_price)}</td><td>${fmt(i.subtotal)}</td></tr>`
     ).join('');
     document.getElementById('detail-content').innerHTML = `
         <p class="detail-meta">
@@ -107,11 +111,20 @@ window.showDetail = function(o) {
         </div>
     `;
     document.getElementById('detail-modal').classList.remove('hidden');
+    document.getElementById('close-detail').focus();
 };
 
-document.getElementById('close-detail').addEventListener('click', () =>
-    document.getElementById('detail-modal').classList.add('hidden')
-);
+function closeDetail() {
+    document.getElementById('detail-modal').classList.add('hidden');
+    if (lastDetailTrigger) lastDetailTrigger.focus();
+}
+
+document.getElementById('close-detail').addEventListener('click', closeDetail);
+document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !document.getElementById('detail-modal').classList.contains('hidden')) {
+        closeDetail();
+    }
+});
 
 window.exportCSV = async function() {
     const res = await fetch(`${API_BASE}/export/sales/`, {

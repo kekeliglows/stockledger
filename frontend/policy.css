@@ -73,6 +73,8 @@ footer p  { font-size: 0.85rem; opacity: 0.8; margin-bottom: 1rem; }
     color: rgba(255,255,255,0.7); font-size: 0.85rem; text-decoration: none;
 }
 .back-link:hover { color: #fff; }
+.legal-footer-links { margin: 12px 0 0; font-size: .73rem; }
+.legal-footer-links a { color: #d3e2e1; }
 
 /* Privacy policy */
 :root { --policy-ink: #142b3a; --policy-brand: #0b806f; --policy-copy: #63757d; }
@@ -85,7 +87,7 @@ body { color: var(--policy-ink); background: #f5f8f7; font-family: Inter,"Segoe 
 .policy-header img { width: 40px; height: 40px; padding: 2px; border: 1px solid #edf1ef; border-radius: 11px; background: #fff; }
 .policy-brand .brand { display: grid; gap: 2px; }
 .policy-brand .brand-name { color: var(--policy-ink); font-size: .94rem; letter-spacing: -.025em; }
-.policy-brand .brand-sub { color: #829197; font-size: .62rem; }
+.policy-brand .brand-sub { color: #5c6f76; font-size: .62rem; }
 .policy-nav { display: flex; align-items: center; gap: 23px; }
 .policy-nav a { color: #62757d; font-size: .76rem; font-weight: 650; text-decoration: none; }
 .policy-nav a:hover { color: var(--policy-brand); }
@@ -116,13 +118,14 @@ footer { padding: 32px 20px; color: #dce8e7; background: #102b3c; }
 footer h2 { color: #fff; font-size: .94rem; }
 footer p { color: #afc1c2; font-size: .76rem; }
 .contact-icons { gap: 11px; font-size: 1rem; }
-.contact-icons a { width: 39px; height: 39px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.15); border-radius: 11px; background: rgba(255,255,255,.055); text-decoration: none; }
+.contact-icons a { width: 39px; height: 39px; display: grid; place-items: center; color: #fff; border: 1px solid rgba(255,255,255,.15); border-radius: 11px; background: rgba(255,255,255,.055); text-decoration: none; }
+footer a { color: #d3e2e1; }
 .contact-icons a:hover { opacity: 1; background: rgba(255,255,255,.13); }
 .back-link { margin: 20px auto 0; color: #abc2c4; font-size: .73rem; }
 @media (max-width: 560px) {
-    .policy-header { min-height: 66px; padding: 10px 15px; }
+    .policy-header { min-height: 66px; padding: 10px 15px; flex-wrap: wrap; gap: 10px; }
     .policy-header img { width: 34px; height: 34px; }
-    .policy-nav { gap: 11px; }
+    .policy-nav { flex-wrap: wrap; gap: 8px 11px; }
     .policy-nav a { font-size: .69rem; }
     .policy-nav .policy-login { padding: 8px 10px; }
     .hero-policy { padding: 40px 18px 37px; }

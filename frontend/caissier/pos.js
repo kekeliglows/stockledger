@@ -95,13 +95,13 @@ function renderProducts(list) {
     const grid = document.getElementById('product-grid');
     if (!list.length) { grid.innerHTML = '<p class="empty-state">Aucun produit trouvé.</p>'; return; }
     grid.innerHTML = list.map(p => `
-        <div class="product-card ${p.stock === 0 ? 'out-of-stock' : ''}" data-id="${p.id}" onclick="addToCart(${p.id})">
+        <button type="button" class="product-card ${p.stock === 0 ? 'out-of-stock' : ''}" data-id="${p.id}" onclick="addToCart(${p.id})" aria-label="Ajouter ${escapeHTML(p.name)} au panier, ${escapeHTML(fmt(p.sale_price))}, stock : ${p.stock === 0 ? 'rupture' : p.stock}" ${p.stock === 0 ? 'disabled' : ''}>
             <div class="p-name">${escapeHTML(p.name)}</div>
             <div class="p-price">${fmt(p.sale_price)}</div>
             <div class="p-stock ${p.stock === 0 ? 'empty' : p.is_low_stock ? 'low' : ''}">
                 Stock : ${p.stock === 0 ? 'Rupture' : p.stock}
             </div>
-        </div>
+        </button>
     `).join('');
 }
 
@@ -196,14 +196,17 @@ document.getElementById('validate-btn').addEventListener('click', () => {
     document.getElementById('receipt-preview').textContent =
         `─────────────────────────────\n${lines}\n─────────────────────────────\nTOTAL : ${fmt(total)}\n─────────────────────────────`;
     document.getElementById('confirm-modal').classList.remove('hidden');
+    document.getElementById('cancel-btn').focus();
 });
 
 document.getElementById('cancel-btn').addEventListener('click', () => {
     document.getElementById('confirm-modal').classList.add('hidden');
+    document.getElementById('validate-btn').focus();
 });
 
 document.getElementById('confirm-btn').addEventListener('click', async () => {
     document.getElementById('confirm-modal').classList.add('hidden');
+    document.getElementById('validate-btn').focus();
     const order = {
         items: cart.map(i => ({ product: i.id, quantity: i.qty, unit_price: i.price })),
         client_order_id: currentOrderId || (currentOrderId = crypto.randomUUID()),
@@ -231,6 +234,13 @@ document.getElementById('confirm-btn').addEventListener('click', async () => {
             if (e.status && e.status < 500) currentOrderId = null;
             toast('Erreur lors de la vente', 'error');
         }
+    }
+});
+
+document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !document.getElementById('confirm-modal').classList.contains('hidden')) {
+        document.getElementById('confirm-modal').classList.add('hidden');
+        document.getElementById('validate-btn').focus();
     }
 });
 

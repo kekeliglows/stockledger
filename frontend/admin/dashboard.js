@@ -16,6 +16,7 @@ const auth = getAuth(app);
 
 let token = '';
 let allProducts = [];
+let lastEditTrigger = null;
 
 // ── UTILS ──
 
@@ -101,8 +102,8 @@ async function loadProducts() {
                     }
                 </td>
                 <td>
-                    <button class="btn-icon btn-edit" data-action="edit" data-product-id="${p.id}">Editer</button>
-                    <button class="btn-icon btn-delete" data-action="delete" data-product-id="${p.id}">Supprimer</button>
+                    <button type="button" class="btn-icon btn-edit" data-action="edit" data-product-id="${p.id}" aria-label="Modifier ${escapeHTML(p.name)}">Éditer</button>
+                    <button type="button" class="btn-icon btn-delete" data-action="delete" data-product-id="${p.id}" aria-label="Supprimer ${escapeHTML(p.name)}">Supprimer</button>
                 </td>
             </tr>
         `).join('');
@@ -114,7 +115,10 @@ document.getElementById('products-table').addEventListener('click', (event) => {
     if (!button) return;
     const product = allProducts.find(item => item.id === Number(button.dataset.productId));
     if (!product) return;
-    if (button.dataset.action === 'edit') window.openEdit(product);
+    if (button.dataset.action === 'edit') {
+        lastEditTrigger = button;
+        window.openEdit(product);
+    }
     if (button.dataset.action === 'delete') window.deleteProduct(product.id);
 });
 
@@ -141,11 +145,20 @@ window.openEdit = function(p) {
     form.stock.value = p.stock;
     form.low_stock_threshold.value = p.low_stock_threshold;
     document.getElementById('edit-modal').classList.remove('hidden');
+    form.querySelector('[name="name"]').focus();
 };
 
-document.getElementById('edit-cancel').addEventListener('click', () =>
-    document.getElementById('edit-modal').classList.add('hidden')
-);
+function closeEdit() {
+    document.getElementById('edit-modal').classList.add('hidden');
+    if (lastEditTrigger && lastEditTrigger.isConnected) lastEditTrigger.focus();
+}
+
+document.getElementById('edit-cancel').addEventListener('click', closeEdit);
+document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !document.getElementById('edit-modal').classList.contains('hidden')) {
+        closeEdit();
+    }
+});
 
 document.getElementById('edit-form').addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -162,7 +175,7 @@ document.getElementById('edit-form').addEventListener('submit', async (e) => {
     try {
         await api(`/products/${id}/`, { method: 'PATCH', body: JSON.stringify(body) });
         toast('Produit modifié !');
-        document.getElementById('edit-modal').classList.add('hidden');
+        closeEdit();
         loadProducts();
         loadDashboard();
     } catch { toast('Erreur modification', 'error'); }

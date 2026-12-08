@@ -171,6 +171,12 @@ if (loginForm) {
 if (googleBtn) {
     googleBtn.addEventListener('click', async () => {
         hideError();
+        const termsCheckbox = document.getElementById('policy');
+        if (termsCheckbox && !termsCheckbox.checked) {
+            showError('Veuillez accepter les Conditions d’utilisation avant de créer votre compte.');
+            termsCheckbox.focus();
+            return;
+        }
         setGoogleBtnLoading(true);
         try {
             await signInWithRedirect(auth, provider);

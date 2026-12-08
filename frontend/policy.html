@@ -6,6 +6,7 @@
     <title>Politique de Confidentialité — StockLedger</title>
     <link rel="icon" type="image/png" href="stockeledger.png">
     <link rel="stylesheet" href="policy.css">
+    <link rel="stylesheet" href="cookie-consent.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
@@ -17,6 +18,8 @@
         </a>
         <nav class="policy-nav" aria-label="Navigation principale">
             <a href="../index.html">Accueil</a>
+            <a href="terms.html">Conditions</a>
+            <a href="cookies.html">Cookies</a>
             <a href="login.html" class="policy-login">Connexion <i class="fa-solid fa-arrow-right"></i></a>
         </nav>
     </header>
@@ -31,116 +34,62 @@
         <div class="date-center">
             <span class="badge-date">
                 <i class="fa-regular fa-calendar"></i>
-                Dernière mise à jour : 14 juillet 2026
+                Dernière mise à jour : 8 décembre 2026
             </span>
         </div>
 
-        <p class="intro">
-            La présente Politique de Confidentialité a pour objectif de vous informer de manière transparente
-            sur la manière dont nous collectons, utilisons, partageons et protégeons vos données personnelles
-            et professionnelles lors de l'utilisation de StockLedger.
-        </p>
+        <p class="intro">Cette notice décrit les données traitées par les fonctions actuellement présentes dans StockLedger. Elle ne constitue pas une garantie de conformité juridique. L’identité légale et l’adresse du responsable doivent être renseignées et les traitements revus avant une exploitation commerciale.</p>
 
         <div class="section">
-            <h2><i class="fa-solid fa-clipboard-list"></i> 1. Données que nous collectons</h2>
-            <h3>1.1 Données d'identification et de création de compte</h3>
-            <ul>
-                <li>Nom, prénom, adresse e-mail, numéro de téléphone du commerçant.</li>
-                <li>Nom de la boutique, adresse physique, IFU, RCCM ou équivalent.</li>
-                <li>Mots de passe chiffrés, identifiants de session.</li>
-            </ul>
-            <h3>1.2 Données d'exploitation commerciale</h3>
-            <ul>
-                <li>Stocks : produits, prix d'achat/vente, quantités, alertes de rupture.</li>
-                <li>Transactions : historique des ventes, montants, dates, paniers validés.</li>
-                <li>Finances : dépenses (loyers, salaires, charges), calculs de bénéfices et pertes.</li>
-                <li>Clients : noms, contacts, historique d'achat (si renseignés pour facturation).</li>
-            </ul>
-            <h3>1.3 Données de paiement et d'abonnement</h3>
-            <ul>
-                <li>Historique de facturation de votre abonnement.</li>
-                <li>Numéros de téléphone Mobile Money liés aux transactions. Les numéros de carte bancaire ne sont jamais stockés.</li>
-            </ul>
-            <h3>1.4 Données techniques</h3>
-            <ul>
-                <li>Adresse IP, type de navigateur, type d'appareil.</li>
-                <li>Journaux de connexion (logs) à des fins de sécurité et débogage.</li>
-            </ul>
+            <h2><i class="fa-solid fa-clipboard-list"></i> 1. Responsable et contact</h2>
+            <p>Le service est exploité sous le nom StockLedger. Le nom légal, la forme juridique et l’adresse du responsable ne sont pas publiés dans l’application et doivent être confirmés par l’exploitant avant le lancement commercial. Pour toute question ou demande relative à vos données, utilisez les coordonnées indiquées en bas de page.</p>
         </div>
-
         <div class="section">
-            <h2><i class="fa-solid fa-bullseye"></i> 2. Pourquoi utilisons-nous ces données ?</h2>
+            <h2><i class="fa-solid fa-database"></i> 2. Données traitées</h2>
             <ul>
-                <li>Fournir le service POS, mise à jour des stocks et génération des factures.</li>
-                <li>Gérer la séparation sécurisée des accès Administrateur / Caissier.</li>
-                <li>Gérer les renouvellements d'abonnement et prévenir les coupures de service.</li>
-                <li>Assurer le support technique et résoudre les erreurs.</li>
-                <li>Améliorer l'interface via des analyses anonymes d'utilisation.</li>
-                <li>Respecter les obligations légales fiscales et commerciales.</li>
+                <li><strong>Compte :</strong> adresse e-mail et identifiant Firebase; le nom d’affichage fourni par Google, s’il existe, ou une partie de l’adresse e-mail est aussi utilisée pour initialiser le profil et le nom de la boutique. Firebase Authentication gère l’authentification; le mot de passe est transmis à Firebase, et non au backend StockLedger.</li>
+                <li><strong>Boutique et équipe :</strong> nom de boutique, rôle et identifiants de compte nécessaires à l’accès.</li>
+                <li><strong>Gestion :</strong> noms et codes-barres des produits, prix, quantités, ventes, articles vendus, dépenses et dates associées.</li>
+                <li><strong>Clients :</strong> un nom et un téléphone peuvent être enregistrés si cette fonction est utilisée.</li>
+                <li><strong>Appareil :</strong> le navigateur peut transmettre des données techniques ordinaires aux services d’authentification, d’hébergement et de distribution de ressources utilisés.</li>
             </ul>
+            <p>Le formulaire d’inscription ne demande pas de nom d’utilisateur, de téléphone, d’adresse ou de document d’entreprise. Le backend utilise l’identifiant Firebase comme identifiant technique du compte. Aucun paiement Mobile Money, outil d’analyse d’audience actif ou assistant IA n’est actuellement intégré aux pages du service.</p>
         </div>
-
         <div class="section">
-            <h2><i class="fa-solid fa-handshake"></i> 3. Partage des données</h2>
-            <p>Nous ne vendons, ne louons ni ne commercialisons vos données. Elles ne sont partagées qu'avec :</p>
+            <h2><i class="fa-solid fa-bullseye"></i> 3. Finalités</h2>
             <ul>
-                <li>Prestataires d'hébergement cloud sécurisés.</li>
-                <li>Opérateurs Mobile Money pour la validation des abonnements.</li>
-                <li>Autorités judiciaires uniquement sur réquisition légale.</li>
+                <li>Créer et authentifier un compte, puis appliquer les rôles d’accès.</li>
+                <li>Fournir la caisse, le catalogue, les ventes, l’historique et le suivi des dépenses.</li>
+                <li>Conserver temporairement des produits en cache et des ventes hors ligne dans le navigateur, puis synchroniser les ventes lorsque la connexion revient.</li>
+                <li>Répondre aux demandes d’assistance et protéger le fonctionnement du service.</li>
             </ul>
+            <p>Les données locales de ventes en attente restent dans le navigateur jusqu’à leur synchronisation ou leur effacement manuel. La déconnexion ne les supprime pas automatiquement. Ne videz pas le stockage du navigateur tant que ces ventes n’ont pas été synchronisées.</p>
         </div>
-
         <div class="section">
-            <h2><i class="fa-solid fa-lock"></i> 4. Sécurité de vos données</h2>
-            <ul>
-                <li><strong>Chiffrement :</strong> transferts protégés par SSL/TLS (HTTPS). Mots de passe hachés, jamais stockés en clair.</li>
-                <li><strong>Contrôle d'accès :</strong> seul le personnel technique autorisé accède aux bases de données.</li>
-                <li><strong>Sauvegardes :</strong> backups réguliers pour prévenir toute perte de données.</li>
-                <li><strong>Isolation :</strong> vos données sont strictement séparées de celles des autres boutiques.</li>
-            </ul>
+            <h2><i class="fa-solid fa-share-nodes"></i> 4. Prestataires et transferts</h2>
+            <p>Firebase/Google fournit l’authentification et ses bibliothèques. Font Awesome est chargé depuis le CDN de Cloudflare; certaines ressources Google sont également chargées depuis gstatic. Le backend et sa base de données sont hébergés séparément selon le déploiement. Ces fournisseurs peuvent recevoir les données techniques nécessaires aux requêtes. Le pays d’hébergement et les garanties de transfert doivent être confirmés avant la mise en production.</p>
+            <p>StockLedger ne vend pas les données dans les fonctions auditées. Aucune intégration d’analyse, de publicité, de paiement ou d’IA n’a été repérée.</p>
         </div>
-
         <div class="section">
-            <h2><i class="fa-solid fa-clock"></i> 5. Durée de conservation</h2>
-            <ul>
-                <li>Données de compte et de stock : conservées pendant toute la durée de l'abonnement actif.</li>
-                <li>Après résiliation : données conservées 6 mois en quarantaine, puis supprimées définitivement.</li>
-                <li>Données de facturation légales : conservées 10 ans conformément à la législation.</li>
-            </ul>
+            <h2><i class="fa-solid fa-lock"></i> 5. Sécurité et conservation</h2>
+            <p>Les échanges d’authentification et d’API doivent être effectués en HTTPS en production. Les données métier restent associées à la boutique et sont protégées par les contrôles d’accès du backend; aucun engagement de sauvegarde, de chiffrement au repos ou de délai automatique de suppression n’est publié ici.</p>
+            <p>Les données de compte et de gestion restent enregistrées tant que le compte et les données correspondantes existent. L’application n’implémente pas de suppression automatique après une durée déterminée. Les données locales hors ligne restent dans le navigateur jusqu’à synchronisation ou effacement manuel.</p>
         </div>
-
         <div class="section">
-            <h2><i class="fa-solid fa-circle-check"></i> 6. Vos droits</h2>
-            <ul>
-                <li><strong>Droit d'accès :</strong> consulter toutes les informations liées à votre compte.</li>
-                <li><strong>Droit de rectification :</strong> modifier vos informations depuis le tableau de bord.</li>
-                <li><strong>Droit à l'effacement :</strong> demander la suppression définitive de votre compte et de vos données.</li>
-                <li><strong>Droit à la portabilité :</strong> exporter vos données au format CSV depuis le tableau de bord Administrateur.</li>
-                <li><strong>Droit d'opposition :</strong> vous opposer à certaines communications ou suspendre le traitement.</li>
-            </ul>
+            <h2><i class="fa-solid fa-user-shield"></i> 6. Vos demandes</h2>
+            <p>Vous pouvez contacter l’exploitant pour demander l’accès, la correction ou la suppression des données liées à votre compte, ou poser une question sur leur traitement. La suppression dépendra des capacités du service et des obligations légales applicables; aucun bouton d’export ou de suppression complète n’est actuellement garanti. Une demande n’est pas réputée exécutée avant confirmation.</p>
         </div>
-
         <div class="section">
-            <h2><i class="fa-solid fa-cookie-bite"></i> 7. Cookies</h2>
-            <ul>
-                <li><strong>Cookies nécessaires :</strong> maintiennent la session active (caissier, admin) et gèrent les rôles.</li>
-                <li><strong>Cookies de performance :</strong> mesurent la vitesse et détectent les erreurs.</li>
-                <li><strong>Note :</strong> désactiver les cookies essentiels rend l'application inutilisable.</li>
-            </ul>
-        </div>
-
-        <div class="section">
-            <h2><i class="fa-solid fa-pen-to-square"></i> 8. Modifications</h2>
-            <p>
-                Nous nous réservons le droit de modifier cette politique à tout moment. Toute modification
-                substantielle sera notifiée sur votre tableau de bord ou par e-mail.
-            </p>
+            <h2><i class="fa-solid fa-scale-balanced"></i> 7. Cadre togolais et mises à jour</h2>
+            <p>StockLedger vise des utilisateurs au Togo. Les textes officiels et formalités applicables doivent être vérifiés auprès des sources togolaises compétentes et d’un conseil local avant toute commercialisation. La disponibilité des sources officielles n’a pas pu être confirmée pendant cet audit; cette page ne certifie donc pas la conformité à la loi togolaise.</p>
+            <p>La politique peut être mise à jour si les traitements ou les prestataires changent. La date de mise à jour sera indiquée en haut de page.</p>
         </div>
     </main>
 
     <footer>
         <h2>Nous contacter</h2>
         <p>Pour toute question relative à cette politique ou pour exercer vos droits :</p>
+        <p><a href="mailto:kesonbaso@gmail.com">kesonbaso@gmail.com</a> · <a href="tel:+22879664863">+228 79 66 48 63</a></p>
         <div class="contact-icons">
             <a href="mailto:kesonbaso@gmail.com" title="E-mail" class="contact-link mail-link">
                 <i class="fa-solid fa-envelope"></i>
@@ -155,7 +104,9 @@
         <a href="register.html" class="back-link">
             <i class="fa-solid fa-arrow-left"></i> Retour à l'inscription
         </a>
+        <p class="legal-footer-links"><a href="terms.html">Conditions d’utilisation</a> · <a href="cookies.html">Politique de cookies</a></p>
     </footer>
 
+    <script src="cookie-consent.js"></script>
 </body>
 </html>

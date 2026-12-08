@@ -6,6 +6,7 @@
     <title>Dashboard — StockLedger</title>
     <link rel="icon" type="image/png" href="../stockeledger.png">
     <link rel="stylesheet" href="../app.css">
+    <link rel="stylesheet" href="../cookie-consent.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
@@ -17,7 +18,7 @@
             <span>StockLedger<small>GESTION DE BOUTIQUE</small></span>
         </div>
         <nav aria-label="Navigation administrateur">
-            <a href="dashboard.html" class="active"><i class="fa-solid fa-chart-line"></i> Dashboard</a>
+            <a href="dashboard.html" class="active" aria-current="page"><i class="fa-solid fa-chart-line"></i> Dashboard</a>
             <a href="products.html"><i class="fa-solid fa-boxes-stacked"></i> Produits</a>
             <a href="expenses.html"><i class="fa-solid fa-money-bill-wave"></i> Dépenses</a>
             <a href="orders.html"><i class="fa-solid fa-receipt"></i> Commandes</a>
@@ -28,7 +29,8 @@
         </div>
     </aside>
 
-    <div class="main">
+    <a class="skip-link" href="#main-content">Aller au contenu</a>
+    <div class="main" id="main-content">
         <div class="topbar">
             <div>
                 <span class="topbar-eyebrow">ESPACE ADMINISTRATEUR</span>
@@ -126,8 +128,8 @@
 
 <!-- MODAL MODIFIER PRODUIT -->
 <div class="modal-overlay hidden" id="edit-modal">
-    <div class="modal">
-        <h3>Modifier le produit</h3>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="edit-title">
+        <h3 id="edit-title">Modifier le produit</h3>
         <form id="edit-form">
             <input type="hidden" name="id">
             <div class="form-row">
@@ -150,8 +152,9 @@
     </div>
 </div>
 
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script type="module" src="dashboard.js"></script>
+<script src="../cookie-consent.js"></script>
 </body>
 </html>

@@ -6,6 +6,7 @@
     <title>Caisse — StockLedger</title>
     <link rel="icon" type="image/png" href="../stockeledger.png">
     <link rel="stylesheet" href="../app.css">
+    <link rel="stylesheet" href="../cookie-consent.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
@@ -17,7 +18,7 @@
             <span>StockLedger<small>ESPACE CAISSE</small></span>
         </div>
         <nav aria-label="Navigation caissier">
-            <a href="pos.html" class="active"><i class="fa-solid fa-cash-register"></i> Caisse</a>
+            <a href="pos.html" class="active" aria-current="page"><i class="fa-solid fa-cash-register"></i> Caisse</a>
             <a href="history.html"><i class="fa-solid fa-clock-rotate-left"></i> Historique</a>
         </nav>
         <div class="logout">
@@ -25,7 +26,8 @@
         </div>
     </aside>
 
-    <div class="main">
+    <a class="skip-link" href="#main-content">Aller au contenu</a>
+    <div class="main" id="main-content">
         <div class="topbar">
             <div>
                 <span class="topbar-eyebrow">ESPACE CAISSIER</span>
@@ -76,8 +78,8 @@
 </div>
 
 <div class="modal-overlay hidden" id="confirm-modal">
-    <div class="modal">
-        <h3>Confirmer la vente</h3>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+        <h3 id="confirm-title">Confirmer la vente</h3>
         <div id="receipt-preview" class="receipt"></div>
         <div class="modal-actions">
             <button class="btn-cancel" id="cancel-btn">Annuler</button>
@@ -88,7 +90,8 @@
     </div>
 </div>
 
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script type="module" src="pos.js"></script>
+<script src="../cookie-consent.js"></script>
 </body>
 </html>

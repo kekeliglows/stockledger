@@ -6,6 +6,7 @@
     <title>Produits — StockLedger</title>
     <link rel="icon" type="image/png" href="../stockeledger.png">
     <link rel="stylesheet" href="../app.css">
+    <link rel="stylesheet" href="../cookie-consent.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
@@ -18,7 +19,7 @@
         </div>
         <nav aria-label="Navigation administrateur">
             <a href="dashboard.html"><i class="fa-solid fa-chart-line"></i> Dashboard</a>
-            <a href="products.html" class="active"><i class="fa-solid fa-boxes-stacked"></i> Produits</a>
+            <a href="products.html" class="active" aria-current="page"><i class="fa-solid fa-boxes-stacked"></i> Produits</a>
             <a href="expenses.html"><i class="fa-solid fa-money-bill-wave"></i> Dépenses</a>
             <a href="orders.html"><i class="fa-solid fa-receipt"></i> Commandes</a>
             <a href="../caissier/pos.html"><i class="fa-solid fa-cash-register"></i> Caisse</a>
@@ -26,7 +27,8 @@
         <div class="logout"><button id="logout-btn">Déconnexion</button></div>
     </aside>
 
-    <div class="main">
+    <a class="skip-link" href="#main-content">Aller au contenu</a>
+    <div class="main" id="main-content">
         <div class="topbar">
             <div>
                 <span class="topbar-eyebrow">CATALOGUE</span>
@@ -83,8 +85,8 @@
 
 <!-- MODAL MODIFIER -->
 <div class="modal-overlay hidden" id="edit-modal">
-    <div class="modal">
-        <h3>Modifier le produit</h3>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="edit-title">
+        <h3 id="edit-title">Modifier le produit</h3>
         <form id="edit-form">
             <div class="form-row">
                 <input type="text" name="name" aria-label="Nom du produit" placeholder="Nom" required>
@@ -106,7 +108,8 @@
     </div>
 </div>
 
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script type="module" src="products.js"></script>
+<script src="../cookie-consent.js"></script>
 </body>
 </html>

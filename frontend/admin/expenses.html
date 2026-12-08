@@ -6,6 +6,7 @@
     <title>Dépenses — StockLedger</title>
     <link rel="icon" type="image/png" href="../stockeledger.png">
     <link rel="stylesheet" href="../app.css">
+    <link rel="stylesheet" href="../cookie-consent.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
@@ -19,14 +20,15 @@
         <nav aria-label="Navigation administrateur">
             <a href="dashboard.html"><i class="fa-solid fa-chart-line"></i> Dashboard</a>
             <a href="products.html"><i class="fa-solid fa-boxes-stacked"></i> Produits</a>
-            <a href="expenses.html" class="active"><i class="fa-solid fa-money-bill-wave"></i> Dépenses</a>
+            <a href="expenses.html" class="active" aria-current="page"><i class="fa-solid fa-money-bill-wave"></i> Dépenses</a>
             <a href="orders.html"><i class="fa-solid fa-receipt"></i> Commandes</a>
             <a href="../caissier/pos.html"><i class="fa-solid fa-cash-register"></i> Caisse</a>
         </nav>
         <div class="logout"><button id="logout-btn">Déconnexion</button></div>
     </aside>
 
-    <div class="main">
+    <a class="skip-link" href="#main-content">Aller au contenu</a>
+    <div class="main" id="main-content">
         <div class="topbar">
             <div>
                 <span class="topbar-eyebrow">SUIVI FINANCIER</span>
@@ -75,7 +77,8 @@
     </div>
 </div>
 
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script type="module" src="expenses.js"></script>
+<script src="../cookie-consent.js"></script>
 </body>
 </html>
