@@ -1,19 +1,5 @@
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-import { getAuth, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-import { API_BASE, escapeHTML } from '../api-config.js';
-
-const firebaseConfig = {
-    apiKey: "AIzaSyCV2UxUHcimdStfui6aRxSOInJJhLBYgK4",
-    authDomain: "stockledger-7b8ec.firebaseapp.com",
-    projectId: "stockledger-7b8ec",
-    storageBucket: "stockledger-7b8ec.firebasestorage.app",
-    messagingSenderId: "574456739117",
-    appId: "1:574456739117:web:8180ed355451d9a9534fa4"
-};
-
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-let token = '';
+import { getAuthenticatedUser, supabase } from '../supabase-client.js';
+import { escapeHTML, getOrders } from '../supabase-data.js';
 let lastDetailTrigger = null;
 
 function fmt(n) { return Number(n).toLocaleString('fr-FR') + ' FCFA'; }
@@ -25,26 +11,31 @@ function toast(msg, type = 'success') {
     setTimeout(() => el.className = 'toast', 2500);
 }
 
-async function api(path) {
-    const res = await fetch(API_BASE + path, { headers: { 'Authorization': `Bearer ${token}` } });
-    if (!res.ok) throw new Error();
-    return res.json();
+async function initialize() {
+    try {
+        const user = await getAuthenticatedUser();
+        if (!user) { window.location.href = '../login.html'; return; }
+        document.getElementById('user-info').textContent = user.email || '';
+        await loadOrders();
+    } catch (error) {
+        console.error('Erreur de chargement des ventes.', error);
+        toast('Connexion ou chargement impossible.', 'error');
+    }
 }
 
-onAuthStateChanged(auth, async (user) => {
-    if (!user) { window.location.href = '../login.html'; return; }
-    token = await user.getIdToken();
-    document.getElementById('user-info').textContent = user.email;
-    loadOrders();
+document.getElementById('logout-btn').addEventListener('click', async () => {
+    const { error } = await supabase.auth.signOut();
+    if (error) {
+        console.error('Impossible de fermer la session.', error);
+        toast('Déconnexion impossible. Réessayez.', 'error');
+        return;
+    }
+    window.location.href = '../login.html';
 });
-
-document.getElementById('logout-btn').addEventListener('click', () =>
-    signOut(auth).then(() => window.location.href = '../login.html')
-);
 
 async function loadOrders() {
     try {
-        const orders = await api('/orders/');
+        const orders = await getOrders();
         const tbody = document.getElementById('orders-table');
         if (!orders.length) {
             tbody.innerHTML = '<tr><td colspan="6" class="empty-state">Aucune vente enregistrée.</td></tr>';
@@ -68,7 +59,10 @@ async function loadOrders() {
             </tr>
         `).join('');
         window._orders = orders;
-    } catch { toast('Erreur chargement', 'error'); }
+    } catch (error) {
+        console.error('Erreur de chargement des ventes.', error);
+        toast('Erreur chargement', 'error');
+    }
 }
 
 window.showDetail = function(id) {
@@ -112,3 +106,5 @@ document.addEventListener('keydown', (event) => {
         closeDetail();
     }
 });
+
+initialize();
