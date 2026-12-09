@@ -1,20 +1,7 @@
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-import { getAuth, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-import { API_BASE, escapeHTML } from '../api-config.js';
+import { getCurrentUserProfile } from '../supabase-data.js';
+import { supabase } from '../supabase-client.js';
+import { createOrder, escapeHTML, getProducts } from '../supabase-data.js';
 
-const firebaseConfig = {
-    apiKey: "AIzaSyCV2UxUHcimdStfui6aRxSOInJJhLBYgK4",
-    authDomain: "stockledger-7b8ec.firebaseapp.com",
-    projectId: "stockledger-7b8ec",
-    storageBucket: "stockledger-7b8ec.firebasestorage.app",
-    messagingSenderId: "574456739117",
-    appId: "1:574456739117:web:8180ed355451d9a9534fa4"
-};
-
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-
-let token = '';
 let pendingKey = '';
 let productCacheKey = '';
 let products = [];
@@ -32,62 +19,124 @@ function toast(msg, type = 'success') {
     setTimeout(() => el.className = 'toast', 2500);
 }
 
-async function api(path, options = {}) {
-    const res = await fetch(API_BASE + path, {
-        ...options,
-        headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json', ...options.headers }
-    });
-    if (!res.ok) {
-        const error = new Error(await res.text());
-        error.status = res.status;
-        throw error;
-    }
-    return res.json();
-}
-
 // ── AUTH ──
 
-onAuthStateChanged(auth, async (user) => {
-    if (!user) { window.location.href = '../login.html'; return; }
-    pendingKey = `sl_pending:${user.uid}`;
-    productCacheKey = `sl_products:${user.uid}`;
-    const legacyPending = localStorage.getItem('sl_pending');
-    if (legacyPending && !localStorage.getItem(pendingKey)) {
-        let orders;
-        try {
-            orders = JSON.parse(legacyPending);
-        } catch {
-            toast('Anciennes ventes hors ligne illisibles; données conservées.', 'error');
+function migratePendingOrders(sourceKeys) {
+    try {
+        const destinationValue = localStorage.getItem(pendingKey);
+        const pending = destinationValue ? JSON.parse(destinationValue) : [];
+        if (!Array.isArray(pending)) {
+            throw new Error('La file de ventes existante n’est pas une liste.');
         }
-        if (Array.isArray(orders)) {
-            orders = orders.map(order => ({
-                ...order,
-                client_order_id: order.client_order_id || crypto.randomUUID(),
-            }));
-            localStorage.setItem(pendingKey, JSON.stringify(orders));
-            localStorage.removeItem('sl_pending');
-        } else if (orders !== undefined) {
-            toast('Anciennes ventes hors ligne invalides; données conservées.', 'error');
-        }
-    }
-    token = await user.getIdToken();
-    document.getElementById('user-info').textContent = user.email;
-    loadProducts();
-});
 
-document.getElementById('logout-btn').addEventListener('click', () => signOut(auth).then(() => window.location.href = '../login.html'));
+        const seenIds = new Set();
+        for (const order of pending) {
+            if (!order.client_order_id) order.client_order_id = crypto.randomUUID();
+            seenIds.add(order.client_order_id);
+        }
+
+        const consumedKeys = [];
+        for (const sourceKey of sourceKeys) {
+            const raw = localStorage.getItem(sourceKey);
+            if (!raw) continue;
+
+            const sourceOrders = JSON.parse(raw);
+            if (!Array.isArray(sourceOrders)) {
+                throw new Error(`La file locale ${sourceKey} n’est pas une liste.`);
+            }
+            for (const order of sourceOrders) {
+                const normalizedOrder = {
+                    ...order,
+                    client_order_id: order.client_order_id || crypto.randomUUID(),
+                };
+                if (!seenIds.has(normalizedOrder.client_order_id)) {
+                    pending.push(normalizedOrder);
+                    seenIds.add(normalizedOrder.client_order_id);
+                }
+            }
+            consumedKeys.push(sourceKey);
+        }
+
+        if (!consumedKeys.length) return;
+        localStorage.setItem(pendingKey, JSON.stringify(pending));
+        consumedKeys.forEach((sourceKey) => localStorage.removeItem(sourceKey));
+    } catch (error) {
+        console.error('Impossible de migrer la file de ventes locale.', error);
+        toast('Anciennes ventes hors ligne conservées mais non importées.', 'error');
+    }
+}
+
+function migrateProductCache(legacyUid) {
+    if (!legacyUid || legacyUid === currentUserId) return;
+    const oldCacheKey = `sl_products:${legacyUid}`;
+    try {
+        const oldCache = localStorage.getItem(oldCacheKey);
+        if (!oldCache || localStorage.getItem(productCacheKey)) return;
+        localStorage.setItem(productCacheKey, oldCache);
+        localStorage.removeItem(oldCacheKey);
+    } catch (error) {
+        console.error('Impossible de migrer le cache produits local.', error);
+        toast('Ancien cache produits conservé; catalogue en ligne requis.', 'error');
+    }
+}
+
+let currentUserId = '';
+
+async function initialize() {
+    try {
+        const account = await getCurrentUserProfile();
+        if (!account) { window.location.href = '../login.html'; return; }
+        const { user, profile } = account;
+        currentUserId = user.id;
+        pendingKey = `sl_pending:${user.id}`;
+        productCacheKey = `sl_products:${user.id}`;
+        const pendingSources = [
+            profile.legacy_firebase_uid ? `sl_pending:${profile.legacy_firebase_uid}` : '',
+            'sl_pending',
+        ].filter((key) => key && key !== pendingKey);
+        migratePendingOrders(pendingSources);
+        migrateProductCache(profile.legacy_firebase_uid);
+        document.getElementById('user-info').textContent = user.email || '';
+        await loadProducts();
+    } catch (error) {
+        console.error('Erreur d’initialisation de la caisse.', error);
+        toast('Connexion ou chargement impossible.', 'error');
+    }
+}
+
+document.getElementById('logout-btn').addEventListener('click', async () => {
+    const { error } = await supabase.auth.signOut();
+    if (error) {
+        console.error('Impossible de fermer la session.', error);
+        toast('Déconnexion impossible. Réessayez.', 'error');
+        return;
+    }
+    window.location.href = '../login.html';
+});
 
 // ── CATALOGUE ──
 
 async function loadProducts() {
     try {
-        products = await api('/products/');
+        products = await getProducts();
         renderProducts(products);
         // cache local pour mode hors-ligne
         localStorage.setItem(productCacheKey, JSON.stringify(products));
-    } catch {
+    } catch (error) {
+        console.error('Erreur de chargement des produits.', error);
         const cached = localStorage.getItem(productCacheKey);
-        if (cached) { products = JSON.parse(cached); renderProducts(products); toast('Mode hors-ligne', 'error'); }
+        if (cached) {
+            try {
+                products = JSON.parse(cached);
+                renderProducts(products);
+                toast('Mode hors-ligne', 'error');
+            } catch (cacheError) {
+                console.error('Cache produits illisible.', cacheError);
+                toast('Cache hors ligne illisible.', 'error');
+            }
+        } else {
+            toast('Impossible de charger le catalogue.', 'error');
+        }
     }
 }
 
@@ -223,7 +272,7 @@ document.getElementById('confirm-btn').addEventListener('click', async () => {
         toast('Vente sauvegardée hors-ligne', 'error');
     } else {
         try {
-            await api('/orders/', { method: 'POST', body: JSON.stringify(order) });
+            await createOrder(order);
             toast('Vente validée !');
             currentOrderId = null;
             cart = [];
@@ -231,6 +280,7 @@ document.getElementById('confirm-btn').addEventListener('click', async () => {
             loadProducts();
             window.print();
         } catch (e) {
+            console.error('Erreur lors de l’enregistrement de la vente.', e);
             if (e.status && e.status < 500) currentOrderId = null;
             toast('Erreur lors de la vente', 'error');
         }
@@ -252,8 +302,9 @@ window.addEventListener('online', async () => {
     const remaining = [];
     for (const order of pending) {
         try {
-            await api('/orders/', { method: 'POST', body: JSON.stringify(order) });
-        } catch {
+            await createOrder(order);
+        } catch (error) {
+            console.error('Erreur de synchronisation des ventes hors ligne.', error);
             remaining.push(order);
         }
     }
@@ -266,3 +317,5 @@ window.addEventListener('online', async () => {
         remaining.length ? 'error' : 'success');
     loadProducts();
 });
+
+initialize();

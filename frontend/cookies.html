@@ -12,7 +12,10 @@
 <body>
     <header class="policy-header">
         <a class="policy-brand" href="../index.html"><img src="stockeledger.png" alt=""><span class="brand"><span class="brand-name">StockLedger</span><span class="brand-sub">La gestion, en toute clarté.</span></span></a>
-        <nav class="policy-nav" aria-label="Navigation principale">
+        <button class="mobile-menu-toggle" type="button" aria-label="Ouvrir le menu" aria-controls="policy-nav-links" aria-expanded="false" data-mobile-menu-toggle>
+            <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
+        <nav class="policy-nav" id="policy-nav-links" aria-label="Navigation principale">
             <a href="../index.html">Accueil</a><a href="policy.html">Confidentialité</a><a href="terms.html">Conditions</a><a href="login.html" class="policy-login">Connexion</a>
         </nav>
     </header>
@@ -27,7 +30,7 @@
         <section class="section">
             <h2><i class="fa-solid fa-database"></i> 1. Stockage nécessaire au service</h2>
             <ul>
-                <li><strong>Firebase Authentication :</strong> conserve l’état de connexion dans le navigateur afin de maintenir la session.</li>
+                <li><strong>Supabase Auth :</strong> conserve les jetons de session dans le stockage local du navigateur pour maintenir la connexion. Ce stockage est nécessaire au fonctionnement du compte.</li>
                 <li><strong>Stockage local :</strong> conserve un cache de produits et les ventes hors ligne en attente, associés au compte. Les ventes sont retirées après synchronisation; la déconnexion ne supprime pas automatiquement le cache ni la file hors ligne.</li>
                 <li><strong>Stockage de session :</strong> peut contenir un marqueur temporaire de redirection pendant l’authentification.</li>
                 <li><strong>Préférence de confidentialité :</strong> le choix effectué dans le bandeau est mémorisé localement.</li>
@@ -40,7 +43,7 @@
         </section>
         <section class="section">
             <h2><i class="fa-solid fa-arrow-up-right-from-square"></i> 3. Services tiers</h2>
-            <p>Le site charge Firebase/Google pour l’authentification, Font Awesome depuis le CDN de Cloudflare et une ressource d’icône depuis Google. Ces requêtes peuvent communiquer aux fournisseurs des données techniques telles que l’adresse IP et les caractéristiques du navigateur. Les politiques de ces fournisseurs s’appliquent à leurs services.</p>
+            <p>Le site communique avec Supabase pour l’authentification et les données de l’application. La connexion Google peut aussi charger des services de Google si elle est activée. Font Awesome est chargé depuis le CDN de Cloudflare et une icône depuis Google. Ces requêtes peuvent communiquer aux fournisseurs des données techniques telles que l’adresse IP et les caractéristiques du navigateur. Les politiques de ces fournisseurs s’appliquent à leurs services.</p>
         </section>
         <section class="section">
             <h2><i class="fa-solid fa-sliders"></i> 4. Gérer votre préférence</h2>
@@ -51,6 +54,7 @@
             <p>Pour toute question, écrivez à <a href="mailto:kesonbaso@gmail.com">kesonbaso@gmail.com</a>.</p>
         </section>
     </main>
+    <script src="site-nav.js"></script>
     <script src="cookie-consent.js"></script>
 </body>
 </html>

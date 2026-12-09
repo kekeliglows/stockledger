@@ -80,6 +80,7 @@ footer p  { font-size: 0.85rem; opacity: 0.8; margin-bottom: 1rem; }
 :root { --policy-ink: #142b3a; --policy-brand: #0b806f; --policy-copy: #63757d; }
 body { color: var(--policy-ink); background: #f5f8f7; font-family: Inter,"Segoe UI",Arial,sans-serif; line-height: 1.7; }
 .policy-header {
+    position: sticky; top: 0; z-index: 100;
     min-height: 76px; padding: 12px max(5vw,calc((100vw - 1120px)/2));
     justify-content: space-between; border-bottom: 1px solid #e6ece9; background: rgba(255,255,255,.96);
 }
@@ -94,6 +95,7 @@ body { color: var(--policy-ink); background: #f5f8f7; font-family: Inter,"Segoe 
 .policy-nav .policy-login { padding: 9px 13px; color: #fff; border-radius: 8px; background: var(--policy-brand); }
 .policy-nav .policy-login:hover { color: #fff; background: #09685c; }
 .policy-nav i { margin-left: 6px; font-size: .65rem; }
+.policy-header .mobile-menu-toggle { display: none; }
 .hero-policy { padding: 55px 20px 51px; color: #fff; background: radial-gradient(ellipse at 75% 0,rgba(52,163,138,.25),transparent 42%),#102b3c; }
 .policy-eyebrow { color: #a4d8cb; font-size: .62rem; font-weight: 800; letter-spacing: .14em; }
 .policy-eyebrow i { margin-right: 5px; }
@@ -123,11 +125,23 @@ footer a { color: #d3e2e1; }
 .contact-icons a:hover { opacity: 1; background: rgba(255,255,255,.13); }
 .back-link { margin: 20px auto 0; color: #abc2c4; font-size: .73rem; }
 @media (max-width: 560px) {
-    .policy-header { min-height: 66px; padding: 10px 15px; flex-wrap: wrap; gap: 10px; }
+    .policy-header { position: sticky; min-height: 66px; padding: 10px 15px; flex-wrap: nowrap; gap: 10px; }
     .policy-header img { width: 34px; height: 34px; }
-    .policy-nav { flex-wrap: wrap; gap: 8px 11px; }
-    .policy-nav a { font-size: .69rem; }
-    .policy-nav .policy-login { padding: 8px 10px; }
+    .policy-header .mobile-menu-toggle {
+        width: 40px; height: 40px; flex: 0 0 40px; display: grid; place-items: center;
+        color: var(--policy-ink); border: 1px solid #dfe8e4; border-radius: 10px; background: #fff;
+        font-size: .95rem; cursor: pointer;
+    }
+    .policy-header .mobile-menu-toggle:focus-visible { outline: 3px solid rgba(11,128,111,.35); outline-offset: 2px; }
+    .policy-nav {
+        position: absolute; top: 100%; left: 0; right: 0; display: none; align-items: stretch;
+        flex-direction: column; gap: 4px; padding: 10px 15px 16px; border-top: 1px solid #edf1ef;
+        background: #fff; box-shadow: 0 16px 24px rgba(20,43,58,.12);
+    }
+    .policy-header.is-open .policy-nav { display: flex; }
+    .policy-nav a { width: 100%; padding: 11px 10px; border-radius: 8px; font-size: .8rem; }
+    .policy-nav a:hover { background: #f4f8f6; }
+    .policy-nav .policy-login { padding: 11px 10px; }
     .hero-policy { padding: 40px 18px 37px; }
     main { margin-top: 21px; padding: 0 14px; }
     .section { padding: 18px 17px; }

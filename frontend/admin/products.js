@@ -1,19 +1,12 @@
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-import { getAuth, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-import { API_BASE, escapeHTML } from '../api-config.js';
+import { getAuthenticatedUser, supabase } from '../supabase-client.js';
+import {
+    createProduct,
+    deleteProduct,
+    escapeHTML,
+    getProducts,
+    updateProduct,
+} from '../supabase-data.js';
 
-const firebaseConfig = {
-    apiKey: "AIzaSyCV2UxUHcimdStfui6aRxSOInJJhLBYgK4",
-    authDomain: "stockledger-7b8ec.firebaseapp.com",
-    projectId: "stockledger-7b8ec",
-    storageBucket: "stockledger-7b8ec.firebasestorage.app",
-    messagingSenderId: "574456739117",
-    appId: "1:574456739117:web:8180ed355451d9a9534fa4"
-};
-
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-let token = '';
 let allProducts = [];
 let lastEditTrigger = null;
 
@@ -26,32 +19,36 @@ function toast(msg, type = 'success') {
     setTimeout(() => el.className = 'toast', 2500);
 }
 
-async function api(path, options = {}) {
-    const res = await fetch(API_BASE + path, {
-        ...options,
-        headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json', ...options.headers }
-    });
-    if (!res.ok) throw new Error(await res.text());
-    if (options.method === 'DELETE') return;
-    return res.json();
+async function initialize() {
+    try {
+        const user = await getAuthenticatedUser();
+        if (!user) { window.location.href = '../login.html'; return; }
+        document.getElementById('user-info').textContent = user.email || '';
+        await loadProducts();
+    } catch (error) {
+        console.error('Erreur de chargement des produits.', error);
+        toast('Connexion ou chargement impossible.', 'error');
+    }
 }
 
-onAuthStateChanged(auth, async (user) => {
-    if (!user) { window.location.href = '../login.html'; return; }
-    token = await user.getIdToken();
-    document.getElementById('user-info').textContent = user.email;
-    loadProducts();
+document.getElementById('logout-btn').addEventListener('click', async () => {
+    const { error } = await supabase.auth.signOut();
+    if (error) {
+        console.error('Impossible de fermer la session.', error);
+        toast('Déconnexion impossible. Réessayez.', 'error');
+        return;
+    }
+    window.location.href = '../login.html';
 });
-
-document.getElementById('logout-btn').addEventListener('click', () =>
-    signOut(auth).then(() => window.location.href = '../login.html')
-);
 
 async function loadProducts() {
     try {
-        allProducts = await api('/products/');
+        allProducts = await getProducts();
         renderProducts(allProducts);
-    } catch { toast('Erreur chargement', 'error'); }
+    } catch (error) {
+        console.error('Erreur de chargement des produits.', error);
+        toast('Erreur chargement', 'error');
+    }
 }
 
 function renderProducts(list) {
@@ -112,11 +109,14 @@ document.getElementById('product-form').addEventListener('submit', async (e) => 
     e.preventDefault();
     const body = Object.fromEntries(new FormData(e.target));
     try {
-        await api('/products/', { method: 'POST', body: JSON.stringify(body) });
+        await createProduct(body);
         toast('Produit ajouté !');
         e.target.reset();
         loadProducts();
-    } catch { toast('Erreur ajout produit', 'error'); }
+    } catch (error) {
+        console.error('Erreur d’ajout du produit.', error);
+        toast('Erreur ajout produit', 'error');
+    }
 });
 
 window.openEdit = function(p) {
@@ -156,18 +156,28 @@ document.getElementById('edit-form').addEventListener('submit', async (e) => {
         low_stock_threshold: form.low_stock_threshold.value,
     };
     try {
-        await api(`/products/${form._id}/`, { method: 'PATCH', body: JSON.stringify(body) });
+        await updateProduct(form._id, body);
         toast('Produit modifié !');
         closeEdit();
         loadProducts();
-    } catch { toast('Erreur modification', 'error'); }
+    } catch (error) {
+        console.error('Erreur de modification du produit.', error);
+        toast('Erreur modification', 'error');
+    }
 });
 
 window.deleteProduct = async function(id) {
     if (!confirm('Supprimer ce produit définitivement ?')) return;
     try {
-        await api(`/products/${id}/`, { method: 'DELETE' });
+        await deleteProduct(id);
         toast('Produit supprimé');
         loadProducts();
-    } catch { toast('Erreur suppression', 'error'); }
+    } catch (error) {
+        console.error('Erreur de suppression du produit.', error);
+        toast(error.status === 409
+            ? 'Ce produit est lié à des ventes et ne peut pas être supprimé.'
+            : 'Erreur suppression', 'error');
+    }
 };
+
+initialize();

@@ -259,6 +259,8 @@ a {
 .auth-page .field input::placeholder { color: #5c6f76; }
 .auth-page .field input:focus { border-color: #52a99a; outline: 0; background: #fff; box-shadow: 0 0 0 3px rgba(11,128,111,.1); }
 .auth-page .field input:focus-visible { outline: 3px solid #0b806f; outline-offset: 2px; }
+.auth-page .auth-reset-link { display: block; width: fit-content; margin: -5px 0 16px auto; color: var(--auth-brand); font-size: .73rem; font-weight: 700; }
+.auth-page .auth-reset-link:hover { text-decoration: underline; }
 .auth-page .btn-primary { min-height: 47px; margin-top: 5px; display: flex; align-items: center; justify-content: center; gap: 10px; color: #fff; background: var(--auth-brand); border-radius: 9px; font-size: .88rem; font-weight: 700; }
 .auth-page .btn-primary:hover { background: #09685c; }
 .auth-page .btn-primary i { font-size: .76rem; }

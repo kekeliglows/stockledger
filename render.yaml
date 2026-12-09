@@ -1,0 +1,34 @@
+databases:
+  - name: stockledger-db
+    databaseName: stockledger
+    user: stockledger
+    region: frankfurt
+    plan: 0.1c-256mb
+
+services:
+  - type: web
+    name: stockledger-api
+    runtime: python
+    region: frankfurt
+    plan: 0.5c-512mb
+    buildCommand: pip install -r backend/requirements.txt
+    preDeployCommand: cd backend && python manage.py migrate
+    startCommand: cd backend && gunicorn core.wsgi:application --bind 0.0.0.0:$PORT
+    healthCheckPath: /admin/login/
+    envVars:
+      - key: DEBUG
+        value: "False"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ALLOWED_HOSTS
+        value: stockledger-api.onrender.com
+      - key: CORS_ALLOWED_ORIGINS
+        value: https://stockeledger-mu.vercel.app
+      - key: DB_ENGINE
+        value: postgresql
+      - key: DATABASE_URL
+        fromDatabase:
+          name: stockledger-db
+          property: connectionString
+      - key: FIREBASE_CREDENTIALS_PATH
+        value: /etc/secrets/firebase-admin.json

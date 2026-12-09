@@ -16,7 +16,10 @@
             <img src="stockeledger.png" alt="">
             <span class="brand"><span class="brand-name">StockLedger</span><span class="brand-sub">La gestion, en toute clarté.</span></span>
         </a>
-        <nav class="policy-nav" aria-label="Navigation principale">
+        <button class="mobile-menu-toggle" type="button" aria-label="Ouvrir le menu" aria-controls="policy-nav-links" aria-expanded="false" data-mobile-menu-toggle>
+            <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
+        <nav class="policy-nav" id="policy-nav-links" aria-label="Navigation principale">
             <a href="../index.html">Accueil</a>
             <a href="terms.html">Conditions</a>
             <a href="cookies.html">Cookies</a>
@@ -47,13 +50,13 @@
         <div class="section">
             <h2><i class="fa-solid fa-database"></i> 2. Données traitées</h2>
             <ul>
-                <li><strong>Compte :</strong> adresse e-mail et identifiant Firebase; le nom d’affichage fourni par Google, s’il existe, ou une partie de l’adresse e-mail est aussi utilisée pour initialiser le profil et le nom de la boutique. Firebase Authentication gère l’authentification; le mot de passe est transmis à Firebase, et non au backend StockLedger.</li>
+                <li><strong>Compte :</strong> adresse e-mail, identifiant de compte Supabase et nom de profil. Google peut transmettre les informations de profil autorisées lors d’une connexion avec ce fournisseur. Supabase Auth gère l’authentification et la récupération du mot de passe.</li>
                 <li><strong>Boutique et équipe :</strong> nom de boutique, rôle et identifiants de compte nécessaires à l’accès.</li>
                 <li><strong>Gestion :</strong> noms et codes-barres des produits, prix, quantités, ventes, articles vendus, dépenses et dates associées.</li>
                 <li><strong>Clients :</strong> un nom et un téléphone peuvent être enregistrés si cette fonction est utilisée.</li>
                 <li><strong>Appareil :</strong> le navigateur peut transmettre des données techniques ordinaires aux services d’authentification, d’hébergement et de distribution de ressources utilisés.</li>
             </ul>
-            <p>Le formulaire d’inscription ne demande pas de nom d’utilisateur, de téléphone, d’adresse ou de document d’entreprise. Le backend utilise l’identifiant Firebase comme identifiant technique du compte. Aucun paiement Mobile Money, outil d’analyse d’audience actif ou assistant IA n’est actuellement intégré aux pages du service.</p>
+            <p>Le formulaire d’inscription ne demande pas de nom d’utilisateur, de téléphone, d’adresse ou de document d’entreprise. L’identifiant Supabase sert d’identifiant technique du compte. Aucun paiement Mobile Money, outil d’analyse d’audience actif ou assistant IA n’est actuellement intégré aux pages du service.</p>
         </div>
         <div class="section">
             <h2><i class="fa-solid fa-bullseye"></i> 3. Finalités</h2>
@@ -67,12 +70,12 @@
         </div>
         <div class="section">
             <h2><i class="fa-solid fa-share-nodes"></i> 4. Prestataires et transferts</h2>
-            <p>Firebase/Google fournit l’authentification et ses bibliothèques. Font Awesome est chargé depuis le CDN de Cloudflare; certaines ressources Google sont également chargées depuis gstatic. Le backend et sa base de données sont hébergés séparément selon le déploiement. Ces fournisseurs peuvent recevoir les données techniques nécessaires aux requêtes. Le pays d’hébergement et les garanties de transfert doivent être confirmés avant la mise en production.</p>
+            <p>Supabase fournit l’authentification et la base de données du service. Google peut intervenir si la connexion Google est activée. Font Awesome est chargé depuis le CDN de Cloudflare; certaines ressources Google sont également chargées depuis gstatic. Ces fournisseurs peuvent recevoir les données techniques nécessaires aux requêtes. Le pays d’hébergement et les garanties de transfert doivent être confirmés avant la mise en production.</p>
             <p>StockLedger ne vend pas les données dans les fonctions auditées. Aucune intégration d’analyse, de publicité, de paiement ou d’IA n’a été repérée.</p>
         </div>
         <div class="section">
             <h2><i class="fa-solid fa-lock"></i> 5. Sécurité et conservation</h2>
-            <p>Les échanges d’authentification et d’API doivent être effectués en HTTPS en production. Les données métier restent associées à la boutique et sont protégées par les contrôles d’accès du backend; aucun engagement de sauvegarde, de chiffrement au repos ou de délai automatique de suppression n’est publié ici.</p>
+            <p>Les échanges avec Supabase doivent être effectués en HTTPS en production. Les données métier sont associées à la boutique et protégées par des politiques de sécurité au niveau des lignes; aucun engagement de sauvegarde, de chiffrement au repos ou de délai automatique de suppression n’est publié ici.</p>
             <p>Les données de compte et de gestion restent enregistrées tant que le compte et les données correspondantes existent. L’application n’implémente pas de suppression automatique après une durée déterminée. Les données locales hors ligne restent dans le navigateur jusqu’à synchronisation ou effacement manuel.</p>
         </div>
         <div class="section">
@@ -107,6 +110,7 @@
         <p class="legal-footer-links"><a href="terms.html">Conditions d’utilisation</a> · <a href="cookies.html">Politique de cookies</a></p>
     </footer>
 
+    <script src="site-nav.js"></script>
     <script src="cookie-consent.js"></script>
 </body>
 </html>

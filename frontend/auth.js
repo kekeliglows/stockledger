@@ -1,175 +1,139 @@
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-import {
-    getAuth,
-    createUserWithEmailAndPassword,
-    signInWithEmailAndPassword,
-    GoogleAuthProvider,
-    signInWithRedirect,
-    getRedirectResult,
-    browserLocalPersistence,
-    setPersistence
-} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-import { API_BASE } from './api-config.js';
+import { supabase } from './supabase-client.js';
 
-const firebaseConfig = {
-    apiKey: "AIzaSyCV2UxUHcimdStfui6aRxSOInJJhLBYgK4",
-    authDomain: "stockledger-7b8ec.firebaseapp.com",
-    projectId: "stockledger-7b8ec",
-    storageBucket: "stockledger-7b8ec.firebasestorage.app",
-    messagingSenderId: "574456739117",
-    appId: "1:574456739117:web:8180ed355451d9a9534fa4"
-};
+const errorElement = document.getElementById('error-msg');
+const successElement = document.getElementById('success-msg');
+const registerForm = document.getElementById('register-form');
+const loginForm = document.getElementById('login-form');
+const googleButton = document.getElementById('google-btn');
 
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const provider = new GoogleAuthProvider();
-const googleBtn = document.getElementById('google-btn');
-
-function initAuthPersistence() {
-    return setPersistence(auth, browserLocalPersistence).catch((err) => {
-        console.warn('Persistence Firebase indisponible :', err);
-    });
-}
-
-const persistenceReady = initAuthPersistence();
-if (googleBtn) {
-    googleBtn.disabled = true;
-    persistenceReady.then(() => { googleBtn.disabled = false; });
-}
-
-// ── UTILS ── (définis en premier, avant tout appel)
-
-function showError(msg) {
-    const el = document.getElementById('error-msg');
-    if (!el) return;
-    el.textContent = msg;
-    el.classList.remove('hidden');
+function showError(message) {
+    if (!errorElement) return;
+    errorElement.textContent = message;
+    errorElement.classList.remove('hidden');
 }
 
 function hideError() {
-    const el = document.getElementById('error-msg');
-    if (el) el.classList.add('hidden');
+    if (errorElement) errorElement.classList.add('hidden');
 }
 
-function setGoogleBtnLoading(loading) {
-    const btn = document.getElementById('google-btn');
-    if (!btn) return;
-    btn.disabled = loading;
-    btn.textContent = loading ? 'Connexion en cours…' : 'Continuer avec Google';
+function showSuccess(message) {
+    if (!successElement) return;
+    successElement.textContent = message;
+    successElement.classList.remove('hidden');
 }
 
-function showGoogleError(err) {
-    if (err && err.code === 'auth/unauthorized-domain') {
-        showError('Ce domaine n’est pas autorisé dans Firebase Authentication. Ajoutez-le aux domaines autorisés puis réessayez.');
-    } else if (err && err.code === 'auth/operation-not-allowed') {
-        showError('La connexion Google n’est pas activée dans Firebase Authentication.');
-    } else if (err && err.code === 'auth/network-request-failed') {
-        showError('Connexion impossible à Firebase. Vérifiez votre réseau puis réessayez.');
-    } else {
-        showError((err && err.message) || 'La connexion Google a échoué. Réessayez.');
+function hideSuccess() {
+    if (successElement) successElement.classList.add('hidden');
+}
+
+function getErrorMessage(error, action) {
+    console.error(`Erreur Supabase (${action}).`, error);
+
+    if (error?.code === 'invalid_credentials' || error?.message?.includes('Invalid login credentials')) {
+        return 'Adresse e-mail ou mot de passe incorrect.';
     }
-}
-
-async function sendTokenToBackend(user) {
-    const token = await user.getIdToken();
-    const res = await fetch(`${API_BASE}/auth/firebase/`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ token })
-    });
-    if (!res.ok) throw new Error(`Le serveur StockLedger a répondu avec le statut ${res.status}.`);
-    return res.json();
-}
-
-function rememberAuthRedirect() {
-    sessionStorage.setItem('stockledger:auth-redirect', '1');
-    localStorage.setItem('stockledger:auth-redirect', '1');
+    if (error?.code === 'user_already_exists' || error?.message?.includes('already registered')) {
+        return 'Cette adresse e-mail possède déjà un compte. Connectez-vous ou utilisez la récupération de mot de passe.';
+    }
+    if (error?.message?.includes('Email not confirmed')) {
+        return 'Confirmez votre adresse e-mail depuis le message reçu avant de vous connecter.';
+    }
+    if (error?.message?.includes('provider is not enabled')) {
+        return 'La connexion Google doit d’abord être activée dans les paramètres Auth de Supabase.';
+    }
+    return 'Impossible de terminer cette opération pour le moment. Vérifiez votre connexion puis réessayez.';
 }
 
 function redirectToWelcome() {
-    rememberAuthRedirect();
     window.location.replace(new URL('./welcome.html', window.location.href).toString());
 }
 
-async function handlePostLogin(user) {
-    await sendTokenToBackend(user);
-    redirectToWelcome();
+function setFormBusy(form, busy) {
+    const submitButton = form?.querySelector('button[type="submit"]');
+    if (submitButton) submitButton.disabled = busy;
+    if (googleButton) googleButton.disabled = busy;
 }
 
-// ── RÉSULTAT REDIRECTION GOOGLE ──
-// Appelé au chargement : si l'utilisateur revient après une redirection Google,
-// on récupère son compte ici.
-persistenceReady
-    .then(() => getRedirectResult(auth))
-    .then(async (result) => {
-        if (!result) return; // pas de redirection en cours, rien à faire
-        setGoogleBtnLoading(true);
-        try {
-            await handlePostLogin(result.user);
-        } catch (err) {
-            setGoogleBtnLoading(false);
-            showError(`Connexion Google réussie, mais le serveur StockLedger n’a pas validé la session. ${err.message}`);
-        }
+supabase.auth.getSession()
+    .then(({ data, error }) => {
+        if (error) throw error;
+        if (data.session) redirectToWelcome();
     })
-    .catch((err) => {
-        setGoogleBtnLoading(false);
-        if (err && err.code !== 'auth/no-current-user') showGoogleError(err);
-    });
+    .catch((error) => showError(getErrorMessage(error, 'lecture de session')));
 
-// ── REGISTER ──
-const registerForm = document.getElementById('register-form');
 if (registerForm) {
-    registerForm.addEventListener('submit', async (e) => {
-        e.preventDefault();
+    registerForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
         hideError();
+        hideSuccess();
 
         const password = document.getElementById('password').value;
-        const confirm  = document.getElementById('confirm-password').value;
-
-        if (password !== confirm) { showError('Les mots de passe ne correspondent pas.'); return; }
-        if (password.length < 6)  { showError('Le mot de passe doit contenir au moins 6 caractères.'); return; }
-
-        const email = document.getElementById('email').value;
-        try {
-            await persistenceReady;
-            const cred = await createUserWithEmailAndPassword(auth, email, password);
-            await handlePostLogin(cred.user);
-        } catch (err) {
-            showError(err.code === 'auth/email-already-in-use'
-                ? 'Cet email est déjà utilisé.'
-                : err.message);
+        const confirmation = document.getElementById('confirm-password').value;
+        if (password !== confirmation) {
+            showError('Les mots de passe ne correspondent pas.');
+            return;
         }
-    });
-}
+        if (password.length < 6) {
+            showError('Le mot de passe doit contenir au moins 6 caractères.');
+            return;
+        }
 
-// ── LOGIN ──
-const loginForm = document.getElementById('login-form');
-if (loginForm) {
-    loginForm.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        hideError();
+        const email = document.getElementById('email').value.trim();
+        const fullName = email.split('@')[0];
+        setFormBusy(registerForm, true);
 
-        const email    = document.getElementById('email').value;
-        const password = document.getElementById('password').value;
         try {
-            await persistenceReady;
-            const cred = await signInWithEmailAndPassword(auth, email, password);
-            await handlePostLogin(cred.user);
-        } catch (err) {
-            if (err && err.code === 'auth/invalid-credential') {
-                showError('Email ou mot de passe incorrect.');
-            } else {
-                showError(err.message || 'Impossible de se connecter pour le moment.');
+            const { data, error } = await supabase.auth.signUp({
+                email,
+                password,
+                options: {
+                    data: { full_name: fullName },
+                    emailRedirectTo: new URL('./welcome.html', window.location.href).toString(),
+                },
+            });
+            if (error) throw error;
+
+            if (data.session) {
+                redirectToWelcome();
+                return;
             }
+
+            showSuccess('Compte créé. Vérifiez votre boîte e-mail pour confirmer votre adresse avant de vous connecter.');
+            registerForm.reset();
+        } catch (error) {
+            showError(getErrorMessage(error, 'inscription'));
+        } finally {
+            setFormBusy(registerForm, false);
         }
     });
 }
 
-// ── GOOGLE ──
-// signInWithRedirect() est appelé directement dans le clic (synchrone),
-// donc jamais bloqué par le navigateur.
-if (googleBtn) {
-    googleBtn.addEventListener('click', async () => {
+if (loginForm) {
+    loginForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        hideError();
+
+        const email = document.getElementById('email').value.trim();
+        const password = document.getElementById('password').value;
+        setFormBusy(loginForm, true);
+
+        try {
+            const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+            if (error) throw error;
+            if (!data.session) {
+                throw new Error('Supabase n’a pas ouvert de session.');
+            }
+            redirectToWelcome();
+        } catch (error) {
+            showError(getErrorMessage(error, 'connexion'));
+        } finally {
+            setFormBusy(loginForm, false);
+        }
+    });
+}
+
+if (googleButton) {
+    googleButton.addEventListener('click', async () => {
         hideError();
         const termsCheckbox = document.getElementById('policy');
         if (termsCheckbox && !termsCheckbox.checked) {
@@ -177,12 +141,19 @@ if (googleBtn) {
             termsCheckbox.focus();
             return;
         }
-        setGoogleBtnLoading(true);
+
+        googleButton.disabled = true;
         try {
-            await signInWithRedirect(auth, provider);
-        } catch (err) {
-            setGoogleBtnLoading(false);
-            showGoogleError(err);
+            const { error } = await supabase.auth.signInWithOAuth({
+                provider: 'google',
+                options: {
+                    redirectTo: new URL('./welcome.html', window.location.href).toString(),
+                },
+            });
+            if (error) throw error;
+        } catch (error) {
+            googleButton.disabled = false;
+            showError(getErrorMessage(error, 'connexion Google'));
         }
     });
 }

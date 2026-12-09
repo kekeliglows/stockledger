@@ -1,78 +1,48 @@
 # StockLedger
 
-Logiciel SaaS de gestion de boutique : caisse (POS), stock, comptabilité et facturation.
+Application de gestion de boutique : caisse, catalogue, ventes, dépenses et
+tableau de bord.
 
-## Stack technique
+## Architecture actuelle
 
 | Couche | Technologie |
 |---|---|
-| Backend | Python / Django + Django REST Framework |
-| Base de données | SQLite (dev) / PostgreSQL (prod) |
-| Authentification | Firebase Auth |
-| Frontend | HTML + CSS + Vanilla JS (ES Modules) |
+| Interface | HTML, CSS et JavaScript natif (ES modules) |
+| Authentification et base de données | Supabase Auth et PostgreSQL |
+| Ancien backend | Django/DRF dans `backend/` (non utilisé par le frontend Supabase) |
 
-## Structure du projet
+Le frontend utilise directement Supabase. L’accès aux données est limité par
+les politiques Row Level Security définies dans `supabase/schema.sql`. Le
+backend Django et ses configurations Render sont conservés comme ancien code;
+ils ne sont pas un prérequis au nouveau parcours d’authentification.
 
-```
-stockledger/
-├── backend/
-│   ├── api/              # Modèles, vues, serializers, signals
-│   ├── core/             # Settings, URLs Django
-│   ├── manage.py
-│   └── .env              # Variables d'environnement (ne pas commiter)
-└── frontend/
-    ├── admin/            # Dashboard, produits, dépenses, commandes
-    ├── caissier/         # POS, historique
-    ├── login.html
-    ├── register.html
-    └── app.css
-```
+## Démarrage local
 
-## Rôles
+1. Appliquer le schéma `supabase/schema.sql` dans le SQL Editor du projet
+   Supabase.
+2. Configurer les URL autorisées dans **Authentication → URL Configuration**.
+   Ajouter l’URL locale de redirection et le domaine de production réel.
+3. Servir le dossier `frontend/` avec un serveur HTTP local; ne pas ouvrir les
+   fichiers HTML directement avec `file://`.
+4. Ouvrir `login.html` ou `register.html` sur le serveur local.
 
-- **Administrateur** : accès total (dashboard P&L, gestion produits, dépenses, commandes, export CSV)
-- **Caissier** : accès caisse uniquement (POS, historique de ses ventes)
+Les étapes détaillées, y compris Google OAuth et la migration Firebase, sont
+dans [`supabase/README.md`](supabase/README.md).
 
-## Installation
+## Sécurité
 
-```bash
-cd backend
-pip install -r requirements.txt
-python manage.py migrate
-python manage.py runserver
-```
+`frontend/supabase-client.js` contient l’URL du projet et sa clé publishable,
+qui est destinée à être utilisée dans le navigateur. La clé publishable ne
+remplace pas les politiques RLS. Ne jamais placer une clé `service_role`, une
+clé privée Google/Firebase ou un mot de passe PostgreSQL dans le frontend, le
+dépôt Git ou un message.
 
-Ouvrir `frontend/login.html` avec Live Server (port 5500).
+## Fonctionnalités
 
-## Configuration Firebase
-
-1. Télécharger la clé de service depuis Firebase Console → Paramètres → Comptes de service
-2. Placer le fichier JSON dans `backend/`
-3. Mettre à jour `FIREBASE_CREDENTIALS_PATH` dans `backend/.env`
-
-En production, définir `DEBUG=False`, une vraie `SECRET_KEY`, `ALLOWED_HOSTS`
-et `CORS_ALLOWED_ORIGINS`. Pour PostgreSQL, définir `DB_ENGINE=postgresql`
-ainsi que `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_HOST` et `DB_PORT`.
-Le frontend déployé doit être servi sur la même origine que l’API (ou derrière
-un proxy qui expose l’API sous `/api`).
-
-## API Endpoints
-
-| Méthode | URL | Accès | Description |
-|---|---|---|---|
-| POST | `/api/auth/firebase/` | Public | Login / Register |
-| GET | `/api/auth/me/` | Tous | Profil connecté |
-| GET/POST | `/api/products/` | Admin/Caissier | Catalogue |
-| PATCH/DELETE | `/api/products/:id/` | Admin | Modifier/Supprimer |
-| GET/POST | `/api/orders/` | Admin/Caissier | Commandes |
-| GET/POST | `/api/expenses/` | Admin | Dépenses |
-| GET | `/api/dashboard/` | Admin | Stats P&L du mois |
-| GET | `/api/export/sales/` | Admin | Export CSV ventes |
-
-## Automatisations
-
-- Déduction du stock automatique à chaque vente validée
-- Alerte visuelle si stock ≤ seuil critique
-- Calcul P&L en temps réel (CA − Dépenses)
-- Mode hors-ligne : ventes sauvegardées localement et synchronisées au retour en ligne
-- Scanner code-barres : détection automatique via saisie rapide clavier
+- Espace boutique avec rôles administrateur et caissier.
+- Catalogue et seuils d’alerte de stock.
+- Caisse et synchronisation des ventes hors ligne.
+- Historique des ventes, dépenses, tableau de bord et export CSV.
+- Connexion e-mail/mot de passe et Google OAuth (après configuration du
+  fournisseur dans Supabase).
+- Récupération du mot de passe par e-mail.
