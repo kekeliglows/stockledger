@@ -57,7 +57,9 @@ async function getCurrentShopId() {
 export function escapeHTML(value) {
     const element = document.createElement('span');
     element.textContent = value == null ? '' : String(value);
-    return element.innerHTML;
+    return element.innerHTML
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
 }
 
 export async function getCurrentUserProfile() {

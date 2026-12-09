@@ -227,12 +227,12 @@ function renderCart() {
         <div class="cart-item">
             <span class="ci-name">${escapeHTML(i.name)}</span>
             <div class="ci-qty">
-                <button onclick="changeQty(${i.id}, -1)">−</button>
+                <button type="button" aria-label="Diminuer la quantité de ${escapeHTML(i.name)}" onclick="changeQty(${i.id}, -1)">−</button>
                 <span>${i.qty}</span>
-                <button onclick="changeQty(${i.id}, +1)">+</button>
+                <button type="button" aria-label="Augmenter la quantité de ${escapeHTML(i.name)}" onclick="changeQty(${i.id}, +1)">+</button>
             </div>
             <span class="ci-price">${fmt(i.price * i.qty)}</span>
-            <button class="ci-remove" onclick="removeFromCart(${i.id})">✕</button>
+            <button type="button" class="ci-remove" aria-label="Retirer ${escapeHTML(i.name)} du panier" onclick="removeFromCart(${i.id})">✕</button>
         </div>
     `).join('');
 }
