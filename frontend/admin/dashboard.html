@@ -133,16 +133,16 @@
         <form id="edit-form">
             <input type="hidden" name="id">
             <div class="form-row">
-                <input type="text" name="name" placeholder="Nom" required>
-                <input type="text" name="barcode" placeholder="Code-barres">
+                <input type="text" name="name" aria-label="Nom du produit" placeholder="Nom" required>
+                <input type="text" name="barcode" aria-label="Code-barres du produit" placeholder="Code-barres">
             </div>
             <div class="form-row">
-                <input type="number" name="purchase_price" placeholder="Prix d'achat" required>
-                <input type="number" name="sale_price" placeholder="Prix de vente" required>
+                <input type="number" name="purchase_price" aria-label="Prix d'achat" placeholder="Prix d'achat" required>
+                <input type="number" name="sale_price" aria-label="Prix de vente" placeholder="Prix de vente" required>
             </div>
             <div class="form-row">
-                <input type="number" name="stock" placeholder="Stock" required>
-                <input type="number" name="low_stock_threshold" placeholder="Seuil alerte">
+                <input type="number" name="stock" aria-label="Quantité en stock" placeholder="Stock" required>
+                <input type="number" name="low_stock_threshold" aria-label="Seuil d'alerte de stock" placeholder="Seuil alerte">
             </div>
             <div class="modal-actions">
                 <button type="button" class="btn-cancel" id="edit-cancel">Annuler</button>

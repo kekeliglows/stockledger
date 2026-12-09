@@ -26,6 +26,19 @@
 .privacy-consent-error { margin-top: 10px !important; color: #a9433e !important; }
 .privacy-consent button:focus-visible { outline: 3px solid #0b806f; outline-offset: 3px; }
 
+.privacy-preferences-open {
+    min-height: 40px;
+    padding: 8px 14px;
+    color: #0b6d60;
+    border: 1px solid #0b806f;
+    border-radius: 8px;
+    background: #fff;
+    font: inherit;
+    font-weight: 650;
+    cursor: pointer;
+}
+.privacy-preferences-open:focus-visible { outline: 3px solid #0b806f; outline-offset: 3px; }
+
 @media (max-width: 520px) {
     .privacy-consent { right: 10px; bottom: 58px; width: calc(100% - 20px); padding: 14px; }
     .privacy-consent-actions { justify-content: stretch; }

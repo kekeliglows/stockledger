@@ -36,11 +36,21 @@
     document.body.append(panel);
 
     const errorMessage = panel.querySelector('.privacy-consent-error');
+    const openButton = document.querySelector('[data-open-privacy-preferences]');
+
+    if (openButton) {
+        openButton.addEventListener('click', () => {
+            panel.hidden = false;
+            errorMessage.hidden = true;
+            panel.querySelector('.privacy-consent-refuse').focus();
+        });
+    }
 
     function savePreference(preference) {
         try {
             localStorage.setItem(key, preference);
             panel.hidden = true;
+            if (openButton) openButton.focus();
         } catch (error) {
             console.error('Impossible d’enregistrer la préférence de confidentialité.', error);
             errorMessage.textContent = 'Votre choix n’a pas pu être mémorisé. Le panneau restera affiché.';
