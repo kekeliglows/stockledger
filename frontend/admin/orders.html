@@ -16,8 +16,11 @@
         <div class="logo">
             <img src="../stockeledger.png" alt="" class="sidebar-logo">
             <span>StockLedger<small>GESTION DE BOUTIQUE</small></span>
+            <button class="mobile-menu-toggle sidebar-menu-toggle" type="button" aria-label="Ouvrir le menu" aria-controls="app-navigation" aria-expanded="false" data-mobile-menu-toggle>
+                <i class="fa-solid fa-bars" aria-hidden="true"></i>
+            </button>
         </div>
-        <nav aria-label="Navigation administrateur">
+        <nav id="app-navigation" aria-label="Navigation administrateur">
             <a href="dashboard.html"><i class="fa-solid fa-chart-line"></i> Dashboard</a>
             <a href="products.html"><i class="fa-solid fa-boxes-stacked"></i> Produits</a>
             <a href="expenses.html"><i class="fa-solid fa-money-bill-wave"></i> Dépenses</a>
@@ -94,6 +97,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script type="module" src="orders.js"></script>
+<script src="../site-nav.js"></script>
 <script src="../cookie-consent.js"></script>
 </body>
 </html>

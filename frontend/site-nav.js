@@ -1,5 +1,5 @@
 document.querySelectorAll('[data-mobile-menu-toggle]').forEach((button) => {
-    const header = button.closest('.site-nav, .policy-header');
+    const header = button.closest('.site-nav, .policy-header, .sidebar, .auth-public-menu');
     const menu = document.getElementById(button.getAttribute('aria-controls'));
     const icon = button.querySelector('i');
     if (!header || !menu || !icon) return;
@@ -17,11 +17,11 @@ document.querySelectorAll('[data-mobile-menu-toggle]').forEach((button) => {
     });
 
     menu.addEventListener('click', (event) => {
-        if (event.target.closest('a')) setMenuOpen(false);
+        if (event.target instanceof Element && event.target.closest('a')) setMenuOpen(false);
     });
 
     document.addEventListener('click', (event) => {
-        if (!header.contains(event.target)) setMenuOpen(false);
+        if (event.target instanceof Node && !header.contains(event.target)) setMenuOpen(false);
     });
 
     document.addEventListener('keydown', (event) => {

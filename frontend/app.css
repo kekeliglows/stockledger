@@ -511,6 +511,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible {
     border-bottom: 1px solid rgba(255,255,255,.1); color: #fff;
     font-size: 1rem; font-weight: 750; letter-spacing: -.025em; text-align: left;
 }
+.sidebar-menu-toggle { display: none; }
 .sidebar-logo { width: 38px; height: 38px; padding: 2px; border-radius: 11px; background: #fff; }
 .sidebar nav { display: grid; gap: 5px; }
 .sidebar nav a {
@@ -650,13 +651,21 @@ tbody tr:hover { background: #fbfdfc; }
 }
 @media (max-width: 700px) {
     .app-layout { display: block; }
-    .sidebar { position: relative; inset: auto; width: 100%; padding: 13px 15px 10px; display: grid; grid-template-columns: 1fr auto; gap: 10px; }
-    .sidebar .logo { grid-column: 1; margin: 0; padding: 0; border: 0; font-size: .9rem; }
+    .sidebar { position: relative; inset: auto; width: 100%; padding: 13px 15px 10px; display: grid; grid-template-columns: 1fr; gap: 10px; }
+    .sidebar .logo { grid-column: 1; justify-content: space-between; margin: 0; padding: 0; border: 0; font-size: .9rem; }
     .sidebar-logo { width: 33px; height: 33px; }
-    .sidebar nav { grid-column: 1/-1; display: flex; gap: 5px; overflow-x: auto; padding-bottom: 2px; }
-    .sidebar nav a { min-height: 37px; flex: 0 0 auto; padding: 0 10px; font-size: .7rem; }
-    .sidebar nav a i { width: 15px; font-size: .75rem; }
-    .sidebar .logout { grid-column: 2; grid-row: 1; margin: 0; padding: 0; border: 0; }
+    .sidebar-menu-toggle {
+        width: 40px; height: 40px; flex: 0 0 40px; display: grid; place-items: center;
+        color: #e7f0ef; border: 1px solid rgba(255,255,255,.18); border-radius: 9px;
+        background: rgba(255,255,255,.06); font-size: .95rem; cursor: pointer;
+    }
+    .sidebar-menu-toggle:hover { background: rgba(255,255,255,.12); }
+    .sidebar nav { grid-column: 1; display: none; gap: 5px; padding: 2px 0; }
+    .sidebar.is-open nav { display: grid; }
+    .sidebar nav a { min-height: 40px; padding: 0 11px; font-size: .76rem; }
+    .sidebar nav a i { width: 18px; font-size: .82rem; }
+    .sidebar .logout { display: none; grid-column: 1; grid-row: auto; margin: 0; padding: 10px 4px 0; }
+    .sidebar.is-open .logout { display: block; }
     .sidebar .logout button { min-height: 34px; padding: 0 10px; font-size: .68rem; }
     .main { min-height: calc(100vh - 105px); margin-left: 0; }
     .topbar { position: static; min-height: 68px; padding: 14px 18px; }
