@@ -1,4 +1,5 @@
 from pathlib import Path
+from urllib.parse import unquote, urlparse
 from dotenv import load_dotenv
 from django.core.exceptions import ImproperlyConfigured
 import os
@@ -64,16 +65,44 @@ WSGI_APPLICATION = 'core.wsgi.application'
 
 DB_ENGINE = os.getenv('DB_ENGINE', 'sqlite').lower()
 if DB_ENGINE in ('postgres', 'postgresql'):
-    DATABASES = {
-        'default': {
-            'ENGINE': 'django.db.backends.postgresql',
-            'NAME': os.getenv('DB_NAME', ''),
-            'USER': os.getenv('DB_USER', ''),
-            'PASSWORD': os.getenv('DB_PASSWORD', ''),
-            'HOST': os.getenv('DB_HOST', 'localhost'),
-            'PORT': os.getenv('DB_PORT', '5432'),
+    database_url = os.getenv('DATABASE_URL')
+    if database_url:
+        parsed_database_url = urlparse(database_url)
+        try:
+            database_port = parsed_database_url.port
+        except ValueError as exc:
+            raise ImproperlyConfigured('DATABASE_URL contains an invalid port.') from exc
+
+        database_name = unquote(parsed_database_url.path.lstrip('/'))
+        if (
+            parsed_database_url.scheme not in ('postgres', 'postgresql')
+            or not parsed_database_url.hostname
+            or not parsed_database_url.username
+            or not database_name
+        ):
+            raise ImproperlyConfigured('DATABASE_URL must be a valid PostgreSQL connection URL.')
+
+        DATABASES = {
+            'default': {
+                'ENGINE': 'django.db.backends.postgresql',
+                'NAME': database_name,
+                'USER': unquote(parsed_database_url.username),
+                'PASSWORD': unquote(parsed_database_url.password or ''),
+                'HOST': parsed_database_url.hostname,
+                'PORT': str(database_port or 5432),
+            }
         }
-    }
+    else:
+        DATABASES = {
+            'default': {
+                'ENGINE': 'django.db.backends.postgresql',
+                'NAME': os.getenv('DB_NAME', ''),
+                'USER': os.getenv('DB_USER', ''),
+                'PASSWORD': os.getenv('DB_PASSWORD', ''),
+                'HOST': os.getenv('DB_HOST', 'localhost'),
+                'PORT': os.getenv('DB_PORT', '5432'),
+            }
+        }
 elif DB_ENGINE == 'sqlite':
     DATABASES = {
         'default': {
